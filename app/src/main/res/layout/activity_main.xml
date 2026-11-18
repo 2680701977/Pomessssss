@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bgg"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="85dp"
+        android:background="@drawable/blue">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginTop="-7dp"
+                android:gravity="center"
+                android:text="欢迎进入登陆界面"
+                android:layout_gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="35sp"
+                android:textStyle="bold">
+
+
+            </TextView>
+
+        </LinearLayout>
+
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/login_box"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="50dp">
+
+            <TextView
+                android:id="@+id/text_1"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:text="@string/username"
+                android:layout_marginTop="7dp"
+                android:textColor="#000000"
+                android:textSize="25sp"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/Edit_username"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="5dp"
+                android:textColor="#000000"
+                android:hint="请输入账户"
+                android:textColorHint="#666666"
+                android:layout_toEndOf="@id/text_1">
+
+
+            </EditText>
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="50dp">
+
+            <TextView
+                android:id="@+id/text_2"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:text="@string/password"
+                android:layout_marginTop="7dp"
+                android:textColor="#000000"
+                android:textSize="25sp"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/Edit_password"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="5dp"
+                android:textColor="#000000"
+                android:layout_toEndOf="@id/text_2"
+                android:hint="请输入密码"
+                android:textColorHint="#666666"
+                android:inputType="textPassword">
+
+
+            </EditText>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/Button_login"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="25dp"
+                android:backgroundTint="#1976D2"
+                android:text="@string/login"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp">
+
+
+            </Button>
+
+            <Button
+                android:id="@+id/Button_enroll"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="25dp"
+                android:backgroundTint="#1976D2"
+                android:text="@string/enroll"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp">
+
+
+            </Button>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</LinearLayout>

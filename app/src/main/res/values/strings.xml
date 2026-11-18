@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">HelloWorld-Kotlin</string>
+    <string name="welcome">欢迎进入\n广西普通高考信息管理平台</string>
+    <string name="username">账户</string>
+    <string name="password">密码</string>
+    <string name="login">登录</string>
+    <string name="enroll">注册</string>
+    <string name="newusername">新账户</string>
+    <string name="newpassword">新密码</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
