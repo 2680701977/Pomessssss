@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.helloworld_kotlin"
+    namespace = "com.example.poem"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.helloworld_kotlin"
+        applicationId = "com.example.pome"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.example.helloworld_kotlin
+package com.example.poem
 
 import org.junit.Test
 
