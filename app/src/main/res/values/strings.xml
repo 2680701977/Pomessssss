@@ -9,4 +9,7 @@
     <string name="newpassword">新密码</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="remenber_password">记住密码</string>
+    <string name="current_user">当前登陆账户</string>
+    <string name="logout">退出登录</string>
 </resources>

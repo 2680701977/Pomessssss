@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.pome"
+        applicationId = "com.example.poem"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

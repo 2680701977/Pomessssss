@@ -108,18 +108,31 @@
             app:layout_constraintTop_toBottomOf="@id/Edit_username">
         </EditText>
 
+        <CheckBox
+            android:id="@+id/checkboxRememberPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="5dp"
+            android:text="@string/remenber_password"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/Edit_password">
+        </CheckBox>
+
         <Button
             android:id="@+id/Button_login"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:layout_marginTop="35dp"
+            android:layout_marginTop="5dp"
             android:backgroundTint="#1976D2"
             android:text="@string/login"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/Edit_password">
+            app:layout_constraintTop_toBottomOf="@id/checkboxRememberPassword">
         </Button>
 
         <Button
