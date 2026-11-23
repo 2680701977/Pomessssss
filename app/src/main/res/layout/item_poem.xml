@@ -21,6 +21,7 @@
             android:id="@+id/textTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:textColor="#222222"
             android:textSize="20sp"
             android:textStyle="bold">
@@ -30,6 +31,7 @@
             android:id="@+id/textAuthor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:layout_marginTop="4dp"
             android:textColor="#666666"
             android:textSize="14sp">
@@ -41,6 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:ellipsize="end"
+            android:gravity="center"
             android:lineSpacingExtra="4dp"
             android:maxLines="4"
             android:textColor="#333333"

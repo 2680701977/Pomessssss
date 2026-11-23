@@ -6,5 +6,10 @@ data class Poem(
     val dynasty: String,
     val content: String,
     val style: String,
-    val theme: String
+    val theme: String,
+
+    val notes: String = "",
+    val translation: String = "",
+    val appreciation: String = "",
+    val authorIntro: String = ""
 )

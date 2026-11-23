@@ -6,12 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.Calendar
 import kotlin.random.Random
+import android.content.Intent
 
 class DiscoverFragment : Fragment() {
 
@@ -89,11 +89,13 @@ class DiscoverFragment : Fragment() {
         return PoemData.poems.shuffled(random).take(5)
     }
 
+    // 打开详情页，把诗词标题传过去
     private fun openDetail(poem: Poem) {
-        Toast.makeText(
-            requireContext(),
-            "打开详情页：${poem.title}",
-            Toast.LENGTH_SHORT
-        ).show()
+        // 去详情页
+        val intent = Intent(requireContext(), PoemDetailActivity::class.java)
+        // 把标题放进 Intent，键名 "poem_title"
+        intent.putExtra("poem_title", poem.title)
+        // 启动详情页
+        startActivity(intent)
     }
 }

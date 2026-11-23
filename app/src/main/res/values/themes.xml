@@ -19,5 +19,17 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">#1976D2</item>
     </style>
+    //详情页底部按钮：平分宽度，居中，点击有水波纹
+    <style name="DetailAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#1976D2</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
 
 </resources>
