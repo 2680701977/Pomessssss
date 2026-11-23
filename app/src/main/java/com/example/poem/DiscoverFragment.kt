@@ -1,5 +1,6 @@
 package com.example.poem
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,9 +12,17 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.Calendar
 import kotlin.random.Random
-import android.content.Intent
 
 class DiscoverFragment : Fragment() {
+
+    // 每个文体当前显示多少条，例如 ["诗" -> 50]
+    private val visibleCounts = mutableMapOf<String, Int>()
+
+    // 第一屏显示多少条（正式用 50，测试可以用 2）
+    private val initialSize = 2
+
+    // 每次点击"展开更多"增加多少条（正式用 10，测试可以用 2）
+    private val stepSize = 2
 
     // 创建界面：把 fragment_discover.xml 加载成 View
     override fun onCreateView(
@@ -28,74 +37,156 @@ class DiscoverFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        showDailyCards(view)   // 显示上面的横向卡片
-        showPoemList(view)     // 显示下面的纵向列表
+        showDailyCards(view)   // 每日精选卡片
+        showPoemList(view)     // 分组诗词列表
     }
 
+    // ============================================================
     // 第 1 块：每日精选卡片（横向 5 张）
-
+    // ============================================================
     private fun showDailyCards(view: View) {
-        // 找到横向卡片要放进去的容器
-        val container = view.findViewById<LinearLayout>(R.id.dailyContainer)
 
-        // 布局加载器：用来把 item_daily_card.xml 变成 View
+        val container = view.findViewById<LinearLayout>(R.id.dailyContainer)
         val inflater = LayoutInflater.from(requireContext())
 
-        // 取出今天要展示的 5 首诗
         for (poem in getDailyPoems()) {
-            // 加载一张卡片（false = 先不自动加到容器）
+
             val card = inflater.inflate(R.layout.item_daily_card, container, false)
-            // 代表诗句：取正文的前两行
+
+            // 代表诗句：取正文前两行
             val quote = poem.content.lines().take(2).joinToString("\n")
             card.findViewById<TextView>(R.id.textQuote).text = quote
-            // 作者：拼成 "——[唐] 李白"
+
+            // 作者：——[唐] 李白
             card.findViewById<TextView>(R.id.textAuthor).text =
                 "——[${poem.dynasty}] ${poem.author}"
-            // 作品名：加书名号
+
+            // 作品名
             card.findViewById<TextView>(R.id.textTitle).text = "《${poem.title}》"
-            // 点击卡片 → 打开详情
+
             card.setOnClickListener {
                 openDetail(poem)
             }
-            // 把这张卡片加到横向容器里
+
             container.addView(card)
         }
     }
 
-
-    // 第 2 块：诗词列表（纵向）
-
+    // ============================================================
+    // 第 2 块：按文体分组的诗词列表
+    // ============================================================
     private fun showPoemList(view: View) {
-        // 找到 RecyclerView
-        val list = view.findViewById<RecyclerView>(R.id.poemList)
-        // 设置"怎么排列"：LinearLayoutManager = 一条一条竖着排
-        list.layoutManager = LinearLayoutManager(requireContext())
-        // 设置适配器：把全部诗交给 PoemAdapter，并告诉它点击后做什么
-        list.adapter = PoemAdapter(PoemData.poems) { poem ->
-            openDetail(poem)
+
+        // 找到容器，每次重绘前先清空
+        val container = view.findViewById<LinearLayout>(R.id.classicContainer)
+        container.removeAllViews()
+
+        // 按文体分组（保持 诗 → 词 → 曲 的顺序）
+        val groupedPoems = getSortedPoems().groupBy { it.genre }
+
+        for ((genre, poems) in groupedPoems) {
+
+            // ---------- 1. 小标题 ----------
+            val titleView = layoutInflater.inflate(R.layout.item_section_title, container, false)
+            titleView.findViewById<TextView>(R.id.textSectionTitle).text = genre
+            container.addView(titleView)
+
+            // ---------- 2. 这一组当前显示多少条 ----------
+            // 没点过就用初始值，点过就用记录的值
+            val limit = visibleCounts[genre] ?: initialSize
+            val showList = poems.take(limit)
+
+            // 动态创建一个 RecyclerView 放这一组的卡片
+            val recycler = RecyclerView(requireContext())
+            recycler.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            recycler.layoutManager = LinearLayoutManager(requireContext())
+
+            // 外层已经有 NestedScrollView 在滚动，这里关掉自己的滚动
+            recycler.isNestedScrollingEnabled = false
+
+            recycler.adapter = PoemAdapter(showList) { poem ->
+                openDetail(poem)
+            }
+            container.addView(recycler)
+
+            // ---------- 3. 还没显示完：显示"点击展开更多" ----------
+            if (limit < poems.size) {
+
+                // item_expand_more 的根布局就是 TextView，直接转成 TextView
+                val moreView = layoutInflater
+                    .inflate(R.layout.item_expand_more, container, false) as TextView
+
+                // 顺便告诉用户还剩多少首
+                moreView.text = "点击展开更多（还有 ${poems.size - limit} 首）"
+
+                moreView.setOnClickListener {
+                    // 当前显示条数
+                    val current = visibleCounts[genre] ?: initialSize
+
+                    // 每次加 10，但不能超过这一组的总数
+                    visibleCounts[genre] = minOf(current + stepSize, poems.size)
+
+                    // 重新画列表
+                    showPoemList(view)
+                }
+
+                container.addView(moreView)
+            }
+
+            // ---------- 4. 虚线分隔 ----------
+            val divider = View(requireContext())
+
+            // 虚线在硬件加速下可能画不出来，强制用软件渲染
+            divider.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(2)          // 高度改成 2dp，给线留出空间
+            )
+            params.setMargins(dp(20), dp(8), dp(20), dp(8))
+            divider.layoutParams = params
+            divider.setBackgroundResource(R.drawable.divider_dashed)
+            container.addView(divider)
         }
     }
 
+    // dp 转像素
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
 
-    // 取"今日精选"：每天固定 5 首，第二天自动换一批
+    // 按 诗 → 词 → 曲 → 文 → 赋 排序
+    private fun getSortedPoems(): List<Poem> {
 
+        val genreOrder = mapOf(
+            "诗" to 0,
+            "词" to 1,
+            "曲" to 2,
+            "文" to 3,
+            "赋" to 4
+        )
+
+        return PoemData.poems.sortedBy { poem ->
+            genreOrder[poem.genre] ?: 99
+        }
+    }
+
+    // 今日精选：每天固定 5 首
     private fun getDailyPoems(): List<Poem> {
 
-        // 取今天的"一年中的第几天"
         val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
-        // 用这一天当随机种子：同一天打开多次，结果都一样
         val random = Random(dayOfYear)
-        // 打乱顺序，取前 5 首
+
         return PoemData.poems.shuffled(random).take(5)
     }
 
-    // 打开详情页，把诗词标题传过去
+    // 打开详情页
     private fun openDetail(poem: Poem) {
-        // 去详情页
         val intent = Intent(requireContext(), PoemDetailActivity::class.java)
-        // 把标题放进 Intent，键名 "poem_title"
-        intent.putExtra("poem_title", poem.title)
-        // 启动详情页
+        intent.putExtra("poem_id", poem.id)
         startActivity(intent)
     }
 }

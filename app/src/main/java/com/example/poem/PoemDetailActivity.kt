@@ -13,22 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
-import android.graphics.Color
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.TextPaint
-import android.text.method.LinkMovementMethod
-import android.text.style.ClickableSpan
-import android.text.style.RelativeSizeSpan
-import android.text.style.SuperscriptSpan
-import android.view.View
 
 class PoemDetailActivity : AppCompatActivity() {
 
     // 语音朗读对象。先声明成可空，等初始化成功再赋值
     private var tts: TextToSpeech? = null
-    // 当前显示的这首诗：点击上标时要拿它的注释
-    private lateinit var currentPoem: Poem
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,11 +32,9 @@ class PoemDetailActivity : AppCompatActivity() {
             insets
         }
 
-        // 接收上一页传来的诗词标题
-        val poemTitle = intent.getStringExtra("poem_title") ?: ""
-
-        // 在数据里找到这首诗
-        val poem = PoemData.poems.firstOrNull { it.title == poemTitle }
+       //接收id，按照id找诗
+        val poemId = intent.getStringExtra("poem_id") ?: ""
+        val poem = PoemData.poems.firstOrNull { it.id == poemId }
 
         // 找不到就提示并关闭页面
         if (poem == null) {
@@ -55,7 +42,6 @@ class PoemDetailActivity : AppCompatActivity() {
             finish()
             return
         }
-        currentPoem = poem
         // 把内容显示到界面上
         showPoem(poem)
 
@@ -75,25 +61,22 @@ class PoemDetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.textTitle).text = poem.title
         findViewById<TextView>(R.id.textAuthor).text = "[${poem.dynasty}] ${poem.author}"
 
-       // 找到正文控件
-       val contentView = findViewById<TextView>(R.id.textContent)
+       //正文直接显示
+       findViewById<TextView>(R.id.textContent).text = poem.content
 
-       // 把正文变成"可以分段设置样式的字符串"
-       contentView.text = buildContentWithNotes(poem)
-
-       // 让 ClickableSpan 能响应点击
-       contentView.movementMethod = LinkMovementMethod.getInstance()
-
-       // 点链接时不出现绿色选中背景
-       contentView.highlightColor = Color.TRANSPARENT
-
-        findViewById<TextView>(R.id.tagDynasty).text = poem.dynasty
-        findViewById<TextView>(R.id.tagStyle).text = poem.style
-        findViewById<TextView>(R.id.tagTheme).text = poem.theme
+       findViewById<TextView>(R.id.tagDynasty).text = poem.genre
+       findViewById<TextView>(R.id.tagStyle).text = poem.format
+       findViewById<TextView>(R.id.tagTheme).text = poem.themes.firstOrNull() ?: ""
+       findViewById<TextView>(R.id.tagLevel).text = poem.levels.firstOrNull() ?: ""
 
         // 四个区块：有内容就显示，没内容显示"暂无…"
-        findViewById<TextView>(R.id.textNotes).text =
-            if (poem.notes == "") "暂无注释" else poem.notes
+       val notesText = if (poem.notes == "") {
+           "暂无注释"
+       } else {
+           // lines() 按 \n 切成多行；joinToString 再拼回去，每行前面加 "· "
+           poem.notes.lines().joinToString("\n") { line -> "· $line" }
+       }
+       findViewById<TextView>(R.id.textNotes).text = notesText
 
         findViewById<TextView>(R.id.textTranslation).text =
             if (poem.translation == "") "暂无译文" else poem.translation
@@ -105,85 +88,6 @@ class PoemDetailActivity : AppCompatActivity() {
             if (poem.authorIntro == "") "暂无作者简介" else poem.authorIntro
     }
 
-    // 把正文里的 ①②③ 变成"小号、上标、可点击"的字符
-
-    private fun buildContentWithNotes(poem: Poem): SpannableString {
-
-        // 用正文创建一个可分段设置样式的字符串
-        val spannable = SpannableString(poem.content)
-
-        // 所有可能用到的注释标记
-        val markers = "①②③④⑤⑥⑦⑧⑨⑩"
-
-        // 一个字符一个字符地检查
-        for (index in spannable.indices) {
-
-            val ch = spannable[index]
-
-            // 如果这个字符是注释标记
-            if (markers.contains(ch)) {
-
-                // 1. 缩小到 65%
-                spannable.setSpan(
-                    RelativeSizeSpan(0.65f),
-                    index,
-                    index + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-
-                // 2. 往上抬，变成上标
-                spannable.setSpan(
-                    SuperscriptSpan(),
-                    index,
-                    index + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-
-                // 3. 让它能点击，点击时把标记传给 NoteClickSpan
-                spannable.setSpan(
-                    NoteClickSpan(ch),
-                    index,
-                    index + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-        }
-
-        return spannable
-    }
-
-    // 点击上标后：从注释里找到对应的那一条，弹窗显示
-
-    private fun showNote(marker: Char) {
-
-        // 在注释文本里找以这个标记开头的那一行
-        val line = currentPoem.notes.lines()
-            .firstOrNull { it.trimStart().startsWith(marker.toString()) }
-
-        // 去掉开头的标记，只留解释文字
-        val message = line?.removePrefix(marker.toString())?.trim() ?: "暂无注释"
-
-        AlertDialog.Builder(this)
-            .setTitle("注释")
-            .setMessage(message)
-            .setPositiveButton("知道了", null)
-            .show()
-    }
-
-    // 自定义"可点击上标"的样式和行为
-    private inner class NoteClickSpan(private val marker: Char) : ClickableSpan() {
-
-        // 点击时执行
-        override fun onClick(widget: View) {
-            showNote(marker)
-        }
-
-        // 控制文字样式：蓝色、不要下划线
-        override fun updateDrawState(ds: TextPaint) {
-            ds.color = Color.parseColor("#1976D2")
-            ds.isUnderlineText = false
-        }
-    }
 
    //设置底部按钮和作者点击
     private fun setupButtons(poem: Poem) {
@@ -193,31 +97,35 @@ class PoemDetailActivity : AppCompatActivity() {
         val userName = userManager.getCurrentUser()
         // 还是用 UserData 这个存储文件
         val storage = getSharedPreferences("UserData", MODE_PRIVATE)
-        //  收藏
-        val favoriteButton = findViewById<TextView>(R.id.buttonFavorite)
-        val favoriteKey = "favorite_${userName}_${poem.title}"
+       //  收藏
+       val favoriteButton = findViewById<TextView>(R.id.buttonFavorite)
 
-        // 先读一次：以前收藏过没有
-        var isFavorite = storage.getBoolean(favoriteKey, false)
-        favoriteButton.text = if (isFavorite) "已收藏" else "收藏"
+       // 收藏的键：用 poem.id，不用标题
+       val favoriteKey = "favorite_${userName}_${poem.id}"
 
-        favoriteButton.setOnClickListener {
-            // 取反：收藏 ↔ 取消收藏
-            isFavorite = !isFavorite
-            // 存起来
-            storage.edit().putBoolean(favoriteKey, isFavorite).apply()
-            // 改按钮文字
-            favoriteButton.text = if (isFavorite) "已收藏" else "收藏"
-            Toast.makeText(
-                this,
-                if (isFavorite) "已收藏" else "已取消收藏",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+       // 先读一次：以前收藏过没有
+       var isFavorite = storage.getBoolean(favoriteKey, false)
+       favoriteButton.text = if (isFavorite) "已收藏" else "收藏"
 
-        // 感想
-        val noteButton = findViewById<TextView>(R.id.buttonNote)
-        val noteKey = "note_${userName}_${poem.title}"
+       favoriteButton.setOnClickListener {
+           // 取反：收藏 ↔ 取消收藏
+           isFavorite = !isFavorite
+           // 存起来
+           storage.edit().putBoolean(favoriteKey, isFavorite).apply()
+           // 改按钮文字
+           favoriteButton.text = if (isFavorite) "已收藏" else "收藏"
+           Toast.makeText(
+               this,
+               if (isFavorite) "已收藏" else "已取消收藏",
+               Toast.LENGTH_SHORT
+           ).show()
+       }
+
+       // 感想
+       val noteButton = findViewById<TextView>(R.id.buttonNote)
+
+       // 感想的键：也用 poem.id
+       val noteKey = "note_${userName}_${poem.id}"
 
         noteButton.setOnClickListener {
             showNoteDialog(noteKey, storage)

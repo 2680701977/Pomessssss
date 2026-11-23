@@ -17,11 +17,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:layout_marginEnd="230dp"
+            android:layout_marginEnd="260dp"
             android:gravity="end"
             android:text="@string/daily_picks"
             android:textColor="#222222"
-            android:textSize="30sp"
+            android:textSize="35sp"
             android:textStyle="bold">
         </TextView>
 
@@ -45,8 +45,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginStart="13dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="4dp"
             android:gravity="center_vertical"
@@ -65,19 +65,16 @@
                 android:layout_marginStart="8dp"
                 android:text="@string/classic_reads"
                 android:textColor="#222222"
-                android:textSize="18sp"
+                android:textSize="23sp"
                 android:textStyle="bold">
             </TextView>
         </LinearLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/poemList"
+        <!--分组列表-->
+        <LinearLayout
+            android:id="@+id/classicContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:nestedScrollingEnabled="false"
-            android:paddingBottom="12dp">
-        </androidx.recyclerview.widget.RecyclerView>
+            android:orientation="vertical"
+            android:paddingBottom="12dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

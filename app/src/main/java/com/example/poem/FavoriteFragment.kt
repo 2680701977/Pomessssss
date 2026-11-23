@@ -38,10 +38,9 @@ class FavoriteFragment : Fragment() {
         val storage = requireContext()
             .getSharedPreferences("UserData", Context.MODE_PRIVATE)
 
-        // 从全部诗里筛选：收藏键为 true 的那些
+        // 用id筛选被收藏的
         val favorites = PoemData.poems.filter { poem ->
-            // 键名必须和详情页里写的一模一样
-            storage.getBoolean("favorite_${userName}_${poem.title}", false)
+            storage.getBoolean("favorite_${userName}_${poem.id}", false)
         }
 
         // 找到列表和空状态文字
@@ -63,7 +62,7 @@ class FavoriteFragment : Fragment() {
         list.adapter = PoemAdapter(favorites) { poem ->
             // 点击卡片 → 打开详情页
             val intent = Intent(requireContext(), PoemDetailActivity::class.java)
-            intent.putExtra("poem_title", poem.title)
+            intent.putExtra("poem_id", poem.id)
             startActivity(intent)
         }
     }
