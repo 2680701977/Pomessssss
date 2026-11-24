@@ -42,6 +42,11 @@ class PoemAdapter(
         holder.themeTag.text = poem.themes.firstOrNull() ?: ""
         holder.levelTag.text = poem.levels.firstOrNull() ?: ""
 
+        holder.genreTag.visibility = if (poem.genre.isEmpty()) View.GONE else View.VISIBLE
+        holder.formatTag.visibility = if (poem.format.isEmpty()) View.GONE else View.VISIBLE
+        holder.themeTag.visibility = if (poem.themes.isEmpty()) View.GONE else View.VISIBLE
+        holder.levelTag.visibility = if (poem.levels.isEmpty()) View.GONE else View.VISIBLE
+
         holder.itemView.setOnClickListener {
             onPoemClick(poem)
         }

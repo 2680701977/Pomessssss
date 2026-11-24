@@ -18,11 +18,10 @@ class DiscoverFragment : Fragment() {
     // 每个文体当前显示多少条，例如 ["诗" -> 50]
     private val visibleCounts = mutableMapOf<String, Int>()
 
-    // 第一屏显示多少条（正式用 50，测试可以用 2）
-    private val initialSize = 2
+    private val initialSize = 5
 
-    // 每次点击"展开更多"增加多少条（正式用 10，测试可以用 2）
-    private val stepSize = 2
+    // 每次点击"展开更多"增加多少条
+    private val stepSize = 10
 
     // 创建界面：把 fragment_discover.xml 加载成 View
     override fun onCreateView(
@@ -41,9 +40,8 @@ class DiscoverFragment : Fragment() {
         showPoemList(view)     // 分组诗词列表
     }
 
-    // ============================================================
     // 第 1 块：每日精选卡片（横向 5 张）
-    // ============================================================
+
     private fun showDailyCards(view: View) {
 
         val container = view.findViewById<LinearLayout>(R.id.dailyContainer)
@@ -72,9 +70,9 @@ class DiscoverFragment : Fragment() {
         }
     }
 
-    // ============================================================
+
     // 第 2 块：按文体分组的诗词列表
-    // ============================================================
+
     private fun showPoemList(view: View) {
 
         // 找到容器，每次重绘前先清空
@@ -169,7 +167,7 @@ class DiscoverFragment : Fragment() {
             "赋" to 4
         )
 
-        return PoemData.poems.sortedBy { poem ->
+        return PoemRepository.getPoems(requireContext()).sortedBy { poem ->
             genreOrder[poem.genre] ?: 99
         }
     }
@@ -180,7 +178,7 @@ class DiscoverFragment : Fragment() {
         val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         val random = Random(dayOfYear)
 
-        return PoemData.poems.shuffled(random).take(5)
+        return PoemRepository.getPoems(requireContext()).shuffled(random).take(5)
     }
 
     // 打开详情页

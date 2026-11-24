@@ -1,6 +1,7 @@
 package com.example.poem
 
 import android.content.SharedPreferences
+import android.view.View
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.widget.EditText
@@ -13,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
+import android.content.Intent
 
 class PoemDetailActivity : AppCompatActivity() {
 
@@ -34,7 +36,7 @@ class PoemDetailActivity : AppCompatActivity() {
 
        //接收id，按照id找诗
         val poemId = intent.getStringExtra("poem_id") ?: ""
-        val poem = PoemData.poems.firstOrNull { it.id == poemId }
+        val poem = PoemRepository.getPoems(this).firstOrNull { it.id == poemId }
 
         // 找不到就提示并关闭页面
         if (poem == null) {
@@ -68,6 +70,11 @@ class PoemDetailActivity : AppCompatActivity() {
        findViewById<TextView>(R.id.tagStyle).text = poem.format
        findViewById<TextView>(R.id.tagTheme).text = poem.themes.firstOrNull() ?: ""
        findViewById<TextView>(R.id.tagLevel).text = poem.levels.firstOrNull() ?: ""
+
+       findViewById<TextView>(R.id.tagDynasty).visibility = if (poem.genre.isEmpty()) View.GONE else View.VISIBLE
+       findViewById<TextView>(R.id.tagStyle).visibility = if (poem.format.isEmpty()) View.GONE else View.VISIBLE
+       findViewById<TextView>(R.id.tagTheme).visibility = if (poem.themes.isEmpty()) View.GONE else View.VISIBLE
+       findViewById<TextView>(R.id.tagLevel).visibility = if (poem.levels.isEmpty()) View.GONE else View.VISIBLE
 
         // 四个区块：有内容就显示，没内容显示"暂无…"
        val notesText = if (poem.notes == "") {
@@ -147,7 +154,7 @@ class PoemDetailActivity : AppCompatActivity() {
                 Toast.makeText(this, "已停止", Toast.LENGTH_SHORT).show()
             } else {
                 // 把标题、朝代、作者、正文拼成一句话读出来
-                val text = "${poem.title}，${poem.dynasty}代，${poem.author}。${poem.content}"
+                val text = "${poem.title}，${poem.dynasty}，${poem.author}。${poem.content}"
                 tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "poem")
                 Toast.makeText(this, "开始朗读", Toast.LENGTH_SHORT).show()
             }
@@ -157,9 +164,15 @@ class PoemDetailActivity : AppCompatActivity() {
             scrollToSection(R.id.textAppreciationTitle)
         }
 
-        findViewById<TextView>(R.id.textAuthor).setOnClickListener {
-            scrollToSection(R.id.textAuthorIntroTitle)
-        }
+       // 点击作者名 → 作者页
+       findViewById<TextView>(R.id.textAuthor).setOnClickListener {
+           openAuthor(poem.author)
+       }
+
+       // 点击"作者简介"标题 → 也进作者页
+       findViewById<TextView>(R.id.textAuthorIntroTitle).setOnClickListener {
+           openAuthor(poem.author)
+       }
     }
     // 滚动到页面上某个标题的位置
     private fun scrollToSection(viewId: Int) {
@@ -219,5 +232,11 @@ class PoemDetailActivity : AppCompatActivity() {
         tts?.shutdown()
         tts = null
         super.onDestroy()
+    }
+
+    private fun openAuthor(authorName: String) {
+        val intent = Intent(this, AuthorActivity::class.java)
+        intent.putExtra("author_name", authorName)
+        startActivity(intent)
     }
 }

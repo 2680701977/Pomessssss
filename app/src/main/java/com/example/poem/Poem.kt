@@ -10,6 +10,7 @@ data class Poem(
     val format: String,          // 体裁
     val themes: List<String>,    // 题材
     val levels: List<String>,    // 学段
+    val collections: List<String>, // 选集
 
     val notes: String = "",          // 注释
     val translation: String = "",    // 译文

@@ -38,8 +38,7 @@ class FavoriteFragment : Fragment() {
         val storage = requireContext()
             .getSharedPreferences("UserData", Context.MODE_PRIVATE)
 
-        // 用id筛选被收藏的
-        val favorites = PoemData.poems.filter { poem ->
+        val favorites = PoemRepository.getPoems(requireContext()).filter { poem ->
             storage.getBoolean("favorite_${userName}_${poem.id}", false)
         }
 
