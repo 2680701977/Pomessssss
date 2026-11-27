@@ -2,21 +2,20 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="300dp"
-    android:layout_height="175dp"
-    android:layout_margin="8dp"
+    android:layout_width="160dp"
+    android:layout_height="170dp"
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="4dp">
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="12dp">
 
         <TextView
             android:id="@+id/textQuote"
@@ -24,32 +23,34 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:gravity="center"
+            android:lineSpacingExtra="3dp"
             android:maxLines="3"
             android:textColor="#222222"
             android:textSize="20sp"
-            android:textStyle="bold">
-        </TextView>
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/textAuthor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
             android:gravity="end"
-            android:paddingEnd="10dp"
+            android:maxLines="1"
+            android:paddingEnd="4dp"
             android:textColor="#666666"
-            android:textSize="14sp">
-        </TextView>
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/textTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingEnd="5dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
             android:gravity="end"
+            android:maxLines="1"
+            android:paddingEnd="4dp"
             android:textColor="#333333"
-            android:textSize="16sp">
-        </TextView>
+            android:textSize="14sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

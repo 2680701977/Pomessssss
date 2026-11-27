@@ -47,6 +47,22 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+
+        <activity android:name=".ExcerptActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".DailyReadingActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

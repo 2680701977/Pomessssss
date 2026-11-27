@@ -1,6 +1,10 @@
 package com.example.poem
 
 import android.content.Context
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
 class UserManager(context: Context) {
     private val storage = context.getSharedPreferences("UserData", Context.MODE_PRIVATE)
     //注册用户
@@ -59,5 +63,88 @@ class UserManager(context: Context) {
     fun getRememberPassword(): String{
         return storage.getString("remember_password","")?:""
     }
+    //个人资料
+    fun getNickname(username: String): String =
+        storage.getString("nickname_$username","")?:""
 
+    fun saveNickname(username: String, value: String) {
+        storage.edit().putString("nickname_$username", value).apply()
+    }
+
+    fun getGender(username: String): String =
+        storage.getString("gender_$username", "保密") ?: "保密"
+
+    fun saveGender(username: String, value: String) {
+        storage.edit().putString("gender_$username", value).apply()
+    }
+
+    fun getBirthday(username: String): String =
+        storage.getString("birthday_$username", "保密") ?: "保密"
+
+    fun saveBirthday(username: String, value: String) {
+        storage.edit().putString("birthday_$username", value).apply()
+    }
+
+    fun getSchool(username: String): String =
+        storage.getString("school_$username", "保密") ?: "保密"
+
+    fun saveSchool(username: String, value: String) {
+        storage.edit().putString("school_$username", value).apply()
+    }
+
+    fun getGrade(username: String): String =
+        storage.getString("grade_$username", "保密") ?: "保密"
+
+    fun saveGrade(username: String, value: String) {
+        storage.edit().putString("grade_$username", value).apply()
+    }
+
+    fun getSignature(username: String): String =
+        storage.getString("signature_$username", "") ?: ""
+
+    fun saveSignature(username: String, value: String) {
+        storage.edit().putString("signature_$username", value).apply()
+    }
+
+    //浏览历史
+    fun addHistory(username: String,poemId: String){
+        val key = "history_$username"
+        val old = storage.getString(key,"")?:""
+
+        //删掉旧纪录
+        val lines = old.lines()
+            .filter { it.isNotEmpty() && !it.startsWith("$poemId|") }
+            .toMutableList()
+        //新的放前面
+        val time = SimpleDateFormat("yyyy-mm-dd hh:mm", Locale.CHINA).format(Date())
+        lines.add(0,"$poemId|$time")
+        //保留100条
+        storage.edit()
+            .putString(key,lines.take(200).joinToString("\n"))
+            .apply()
+    }
+
+    //每日阅读
+    //当天篇数+1
+    fun addReadCount(username: String,date: String){
+        val key = "read_count_${username}_$date"
+        val old = storage.getInt(key,0)
+        storage.edit().putInt(key,old+1).apply()
+    }
+    //当天阅读时长
+    fun addReadSeconds(username: String, date: String, seconds: Long) {
+        if (seconds <= 0) return
+
+        val key = "read_seconds_${username}_$date"
+        val old = storage.getLong(key, 0)
+        storage.edit().putLong(key, old + seconds).apply()
+    }
+
+    fun getReadCount(username: String, date: String): Int {
+        return storage.getInt("read_count_${username}_$date", 0)
+    }
+
+    fun getReadSeconds(username: String, date: String): Long {
+        return storage.getLong("read_seconds_${username}_$date", 0)
+    }
 }

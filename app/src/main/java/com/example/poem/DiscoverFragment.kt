@@ -47,19 +47,33 @@ class DiscoverFragment : Fragment() {
         val container = view.findViewById<LinearLayout>(R.id.dailyContainer)
         val inflater = LayoutInflater.from(requireContext())
 
+        // 屏幕宽度
+        val screenWidth = resources.displayMetrics.widthPixels
+
+        // 去掉左右各 6dp 的 padding
+        val contentWidth = screenWidth - dp(12)
+
+        // 一张卡片占一半，再减去左右各 2dp 的间距
+        val cardWidth = contentWidth / 2 - dp(4)
+
         for (poem in getDailyPoems()) {
 
             val card = inflater.inflate(R.layout.item_daily_card, container, false)
 
-            // 代表诗句：取正文前两行
-            val quote = poem.content.lines().take(2).joinToString("\n")
+            // 关键：宽度 = 半屏，左右各留 10dp 空隙
+            val params = LinearLayout.LayoutParams(cardWidth, dp(170))
+            params.setMargins(dp(2), dp(8), dp(2), dp(8))
+            card.layoutParams = params
+
+            // 把诗句按标点拆开，一句一行
+            val quote = makeQuote(poem.content)
             card.findViewById<TextView>(R.id.textQuote).text = quote
 
-            // 作者：——[唐] 李白
+            // 作者
             card.findViewById<TextView>(R.id.textAuthor).text =
                 "——[${poem.dynasty}] ${poem.author}"
 
-            // 作品名
+            // 标题
             card.findViewById<TextView>(R.id.textTitle).text = "《${poem.title}》"
 
             card.setOnClickListener {
@@ -68,6 +82,46 @@ class DiscoverFragment : Fragment() {
 
             container.addView(card)
         }
+    }
+
+    // 把 "九州生气恃风雷，万马齐喑究可哀。" 拆成两行
+    private fun makeQuote(content: String): String {
+
+        val sentences = ArrayList<String>()
+        var current = ""
+
+        for (ch in content) {
+
+            // 换行不要
+            if (ch == '\n') {
+                continue
+            }
+
+            current = current + ch
+
+            // 遇到标点，一句结束
+            if (ch == '，' || ch == '。' || ch == '！' || ch == '？' || ch == '；') {
+                if (current.isNotBlank()) {
+                    sentences.add(current.trim())
+                }
+                current = ""
+            }
+        }
+
+        // 最后没有标点的部分
+        if (current.isNotBlank()) {
+            sentences.add(current.trim())
+        }
+
+        // 只取前两句
+        val result = ArrayList<String>()
+        var i = 0
+        while (i < sentences.size && i < 2) {
+            result.add(sentences[i])
+            i = i + 1
+        }
+
+        return result.joinToString("\n")
     }
 
 

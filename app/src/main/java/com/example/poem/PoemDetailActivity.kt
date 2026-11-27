@@ -8,18 +8,26 @@ import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.text.Editable
+import android.text.TextWatcher
 import java.util.Locale
 import android.content.Intent
+import android.widget.Button
+import java.text.SimpleDateFormat
+import java.util.Date
 
 class PoemDetailActivity : AppCompatActivity() {
 
     // 语音朗读对象。先声明成可空，等初始化成功再赋值
     private var tts: TextToSpeech? = null
+    //阅读时长
+    private var readStartTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +52,19 @@ class PoemDetailActivity : AppCompatActivity() {
             finish()
             return
         }
+        // 记录浏览历史
+        val userManager = UserManager(this)
+        val userName = userManager.getCurrentUser()
+        if (userName.isNotEmpty()) {
+            // 浏览历史
+            userManager.addHistory(userName, poem.id)
+            // 当天阅读篇数 +1
+            if (savedInstanceState == null) {
+                val today = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(Date())
+                userManager.addReadCount(userName, today)
+            }
+        }
+
         // 把内容显示到界面上
         showPoem(poem)
 
@@ -62,39 +83,97 @@ class PoemDetailActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.textTitle).text = poem.title
         findViewById<TextView>(R.id.textAuthor).text = "[${poem.dynasty}] ${poem.author}"
+        findViewById<TextView>(R.id.textContent).text = poem.content
 
-       //正文直接显示
-       findViewById<TextView>(R.id.textContent).text = poem.content
-
-       findViewById<TextView>(R.id.tagDynasty).text = poem.genre
-       findViewById<TextView>(R.id.tagStyle).text = poem.format
-       findViewById<TextView>(R.id.tagTheme).text = poem.themes.firstOrNull() ?: ""
-       findViewById<TextView>(R.id.tagLevel).text = poem.levels.firstOrNull() ?: ""
-
-       findViewById<TextView>(R.id.tagDynasty).visibility = if (poem.genre.isEmpty()) View.GONE else View.VISIBLE
-       findViewById<TextView>(R.id.tagStyle).visibility = if (poem.format.isEmpty()) View.GONE else View.VISIBLE
-       findViewById<TextView>(R.id.tagTheme).visibility = if (poem.themes.isEmpty()) View.GONE else View.VISIBLE
-       findViewById<TextView>(R.id.tagLevel).visibility = if (poem.levels.isEmpty()) View.GONE else View.VISIBLE
-
-        // 四个区块：有内容就显示，没内容显示"暂无…"
-       val notesText = if (poem.notes == "") {
-           "暂无注释"
-       } else {
-           // lines() 按 \n 切成多行；joinToString 再拼回去，每行前面加 "· "
+       // 显示这首诗的全部标签
+       showTags(poem)
+       // 注释：每行前面加 "· "
+       findViewById<TextView>(R.id.textNotes).text =
            poem.notes.lines().joinToString("\n") { line -> "· $line" }
-       }
-       findViewById<TextView>(R.id.textNotes).text = notesText
 
-        findViewById<TextView>(R.id.textTranslation).text =
-            if (poem.translation == "") "暂无译文" else poem.translation
+       // 译文
+       findViewById<TextView>(R.id.textTranslation).text = poem.translation
 
-        findViewById<TextView>(R.id.textAppreciation).text =
-            if (poem.appreciation == "") "暂无赏析" else poem.appreciation
+       // 赏析
+       findViewById<TextView>(R.id.textAppreciation).text = poem.appreciation
 
-        findViewById<TextView>(R.id.textAuthorIntro).text =
-            if (poem.authorIntro == "") "暂无作者简介" else poem.authorIntro
+       // 作者简介
+       findViewById<TextView>(R.id.textAuthorIntro).text = poem.authorIntro
+
+       // 个人感想（有就显示，没有就隐藏）
+       loadMyNote(poem)
     }
 
+    // 把这首诗的所有标签都加到横向容器里
+    private fun showTags(poem: Poem) {
+
+        val container = findViewById<LinearLayout>(R.id.tagContainer)
+        container.removeAllViews()
+
+        // 先收集所有标签，去掉重复
+        val tags = ArrayList<String>()
+
+        addTag(tags, poem.genre)
+        addTag(tags, poem.format)
+
+        for (theme in poem.themes) {
+            addTag(tags, theme)
+        }
+
+        for (level in poem.levels) {
+            addTag(tags, level)
+        }
+
+        for (collection in poem.collections) {
+            addTag(tags, collection)
+        }
+
+        // 一个标签创建一个 TextView
+        for (tag in tags) {
+            val textView = TextView(this, null, 0, R.style.TagText)
+            textView.text = tag
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            params.marginEnd = dp(8)
+            textView.layoutParams = params
+
+            container.addView(textView)
+        }
+    }
+
+    // 空字符串不加，重复的不加
+    private fun addTag(list: ArrayList<String>, tag: String) {
+        if (tag.isNotEmpty() && !list.contains(tag)) {
+            list.add(tag)
+        }
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private fun loadMyNote(poem: Poem){
+
+        val userName = UserManager(this).getCurrentUser()
+        val storage = getSharedPreferences("UserData",MODE_PRIVATE)
+        val noteKey = "note_${userName}_${poem.id}"
+        val note = storage.getString(noteKey, "") ?: ""
+
+        val titleView = findViewById<TextView>(R.id.textMyNoteTitle)
+        val contentView = findViewById<TextView>(R.id.textMyNoteContent)
+
+        if (note.isBlank()){
+            titleView.visibility = View.GONE
+            contentView.visibility = View.GONE
+        }else{
+            titleView.visibility = View.VISIBLE
+            contentView.visibility = View.VISIBLE
+            contentView.text = note
+        }
+    }
 
    //设置底部按钮和作者点击
     private fun setupButtons(poem: Poem) {
@@ -135,7 +214,7 @@ class PoemDetailActivity : AppCompatActivity() {
        val noteKey = "note_${userName}_${poem.id}"
 
         noteButton.setOnClickListener {
-            showNoteDialog(noteKey, storage)
+            showNoteDialog(poem,noteKey, storage,)
         }
 
         // 朗读
@@ -187,31 +266,84 @@ class PoemDetailActivity : AppCompatActivity() {
         }
     }
 
-    // 弹出"添加感想"对话框
-    private fun showNoteDialog(noteKey: String, storage: SharedPreferences) {
+    // 个人感想"
+    private fun showNoteDialog(poem: Poem, noteKey: String, storage: SharedPreferences) {
 
-        // 动态创建一个输入框
-        val input = EditText(this)
+        val dateKey = "note_date_" + noteKey.removePrefix("note_")
 
-        // 把以前写过的感想读出来，方便修改
-        input.setText(storage.getString(noteKey, ""))
+        val oldNote = storage.getString(noteKey, "") ?: ""
+        val oldDate = storage.getString(dateKey, "") ?: ""
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(Date())
 
-        // 给输入框内边距
-        input.setPadding(48, 24, 48, 24)
+        // 加载你设计好的布局
+        val dialogView = layoutInflater.inflate(R.layout.dialog_note, null)
 
-        // 提示文字
-        input.hint = "写下你的感想…"
+        // 标题/作者
+        dialogView.findViewById<TextView>(R.id.textDialogNoteTitle).text =
+            "《${poem.title}》/ ${poem.author}"
 
-        AlertDialog.Builder(this)
-            .setTitle("添加感想")
-            .setView(input)
-            .setPositiveButton("保存") { _, _ ->
-                // 保存到 SharedPreferences
-                storage.edit().putString(noteKey, input.text.toString()).apply()
-                Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show()
+        // 输入框
+        val input = dialogView.findViewById<EditText>(R.id.inputNote)
+        val hint = dialogView.findViewById<TextView>(R.id.hintNote)
+
+        input.setText(oldNote)
+        input.hint = ""   // 不用系统 hint，用下面居中的 TextView
+
+        // 有内容就隐藏居中提示，没内容就显示
+        fun updateHint() {
+            hint.visibility = if (input.text.isNullOrEmpty()) View.VISIBLE else View.GONE
+        }
+
+        updateHint()
+
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                updateHint()
             }
-            .setNegativeButton("取消", null)
-            .show()
+        })
+
+        // 点"请写下您的感悟"也能聚焦输入框
+        hint.setOnClickListener {
+            input.requestFocus()
+        }
+
+        // 日期
+        dialogView.findViewById<TextView>(R.id.textDialogNoteDate).text =
+            oldDate.ifEmpty { today }
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .create()
+
+        // 取消
+        dialogView.findViewById<Button>(R.id.buttonCancel).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        // 保存
+        dialogView.findViewById<Button>(R.id.buttonSave).setOnClickListener {
+
+            val content = input.text.toString().trim()
+
+            if (content.isEmpty()) {
+                storage.edit()
+                    .remove(noteKey)
+                    .remove(dateKey)
+                    .apply()
+            } else {
+                storage.edit()
+                    .putString(noteKey, content)
+                    .putString(dateKey, oldDate.ifEmpty { today })
+                    .apply()
+            }
+
+            loadMyNote(poem)
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     // 初始化语音朗读
@@ -226,6 +358,31 @@ class PoemDetailActivity : AppCompatActivity() {
     }
 
     // 页面关闭时释放语音对象，避免占用资源
+
+
+    override fun onResume() {
+        super.onResume()
+        // 开始计时
+        readStartTime = System.currentTimeMillis()
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        if (readStartTime > 0) {
+            val seconds = (System.currentTimeMillis() - readStartTime) / 1000
+
+            if (seconds > 0) {
+                val userName = UserManager(this).getCurrentUser()
+                if (userName.isNotEmpty()) {
+                    val today = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(Date())
+                    UserManager(this).addReadSeconds(userName, today, seconds)
+                }
+            }
+
+            readStartTime = 0
+        }
+    }
 
     override fun onDestroy() {
         tts?.stop()

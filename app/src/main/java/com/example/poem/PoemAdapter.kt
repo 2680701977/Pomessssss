@@ -36,16 +36,41 @@ class PoemAdapter(
         holder.authorText.text = "[${poem.dynasty}] ${poem.author}"
         holder.contentText.text = poem.content
 
-        // 文体、体裁、第一个题材、第一个学段
-        holder.genreTag.text = poem.genre
-        holder.formatTag.text = poem.format
-        holder.themeTag.text = poem.themes.firstOrNull() ?: ""
-        holder.levelTag.text = poem.levels.firstOrNull() ?: ""
+        // 先收集标签
+        val tags = ArrayList<String>()
 
-        holder.genreTag.visibility = if (poem.genre.isEmpty()) View.GONE else View.VISIBLE
-        holder.formatTag.visibility = if (poem.format.isEmpty()) View.GONE else View.VISIBLE
-        holder.themeTag.visibility = if (poem.themes.isEmpty()) View.GONE else View.VISIBLE
-        holder.levelTag.visibility = if (poem.levels.isEmpty()) View.GONE else View.VISIBLE
+        addTag(tags, poem.genre)
+        addTag(tags, poem.format)
+
+        for (theme in poem.themes) {
+            addTag(tags, theme)
+        }
+
+        for (level in poem.levels) {
+            addTag(tags, level)
+        }
+
+        for (collection in poem.collections) {
+            addTag(tags, collection)
+        }
+
+        // 只取前 4 个
+        val tagViews = arrayOf(
+            holder.genreTag,
+            holder.formatTag,
+            holder.themeTag,
+            holder.levelTag
+        )
+
+        for (i in 0..3) {
+            if (i < tags.size) {
+                tagViews[i].text = tags[i]
+                tagViews[i].visibility = View.VISIBLE
+            } else {
+                tagViews[i].text = ""
+                tagViews[i].visibility = View.GONE
+            }
+        }
 
         holder.itemView.setOnClickListener {
             onPoemClick(poem)
@@ -54,5 +79,11 @@ class PoemAdapter(
 
     override fun getItemCount(): Int {
         return poems.size
+    }
+
+    private fun addTag(list: ArrayList<String>, tag: String) {
+        if (tag.isNotEmpty() && !list.contains(tag)) {
+            list.add(tag)
+        }
     }
 }
