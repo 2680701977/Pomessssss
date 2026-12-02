@@ -9,5 +9,5 @@
     android:gravity="center"
     android:padding="12dp"
     android:text="点击展开更多"
-    android:textColor="#999999"
+    android:textColor="@color/text_hint"
     android:textSize="14sp" />

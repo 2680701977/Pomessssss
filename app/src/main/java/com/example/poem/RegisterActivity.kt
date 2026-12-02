@@ -43,5 +43,10 @@ class RegisterActivity : AppCompatActivity(){
                 finish()
             }
         }
+        // 返回登录界面
+        val backButton = findViewById<Button>(R.id.Button_back)
+        backButton.setOnClickListener {
+            finish()
+        }
     }
 }

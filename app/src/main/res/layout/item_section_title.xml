@@ -13,14 +13,14 @@
     <View
         android:layout_width="4dp"
         android:layout_height="20dp"
-        android:background="#1976D2" />
+        android:background="@color/author_text" />
 
     <TextView
         android:id="@+id/textSectionTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:textColor="#222222"
+        android:textColor="@color/text_primary"
         android:textSize="22sp"
         android:textStyle="bold" />
 </LinearLayout>

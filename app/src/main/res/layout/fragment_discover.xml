@@ -4,7 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@drawable/bg_detail"
     android:fillViewport="true">
 
     <LinearLayout
@@ -20,7 +20,7 @@
             android:layout_marginEnd="260dp"
             android:gravity="end"
             android:text="@string/daily_picks"
-            android:textColor="#222222"
+            android:textColor="@color/text_primary"
             android:textSize="35sp"
             android:textStyle="bold">
         </TextView>
@@ -55,7 +55,7 @@
             <View
                 android:layout_width="4dp"
                 android:layout_height="20dp"
-                android:background="#1976D2">
+                android:background="@color/button_bg">
             </View>
 
             <TextView
@@ -64,7 +64,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/classic_reads"
-                android:textColor="#222222"
+                android:textColor="@color/text_primary"
                 android:textSize="23sp"
                 android:textStyle="bold">
             </TextView>

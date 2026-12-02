@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@drawable/bg_detail">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,8 +19,8 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="20dp"
             android:text="分类筛选"
-            android:textColor="#222222"
-            android:textSize="30sp"
+            android:textColor="@color/text_primary"
+            android:textSize="35sp"
             android:textStyle="bold" />
 
         <EditText
@@ -35,8 +35,8 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:singleLine="true"
-            android:textColor="#222222"
-            android:textColorHint="#999999"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
             android:textSize="15sp" />
 
         <TextView
@@ -47,7 +47,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginEnd="20dp"
             android:text="共 1524 首"
-            android:textColor="#666666"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
         <FrameLayout
@@ -68,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="没有找到相关诗词"
-                android:textColor="#999999"
+                android:textColor="@color/text_hint"
                 android:textSize="15sp"
                 android:visibility="gone" />
         </FrameLayout>
@@ -78,7 +78,7 @@
         android:id="@+id/filterSheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/sheet_bg"
+        android:background="@drawable/bg_detail"
         android:elevation="16dp"
         android:orientation="vertical"
         app:behavior_draggable="true"
@@ -97,14 +97,14 @@
             <View
                 android:layout_width="40dp"
                 android:layout_height="4dp"
-                android:background="#D0D0D0" />
+                android:background="@color/divider" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="上滑筛选"
-                android:textColor="#888888"
+                android:textColor="@color/text_hint"
                 android:textSize="12sp" />
         </LinearLayout>
 

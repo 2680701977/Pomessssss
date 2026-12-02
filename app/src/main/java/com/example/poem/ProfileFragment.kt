@@ -2,13 +2,16 @@ package com.example.poem
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 
 class ProfileFragment : Fragment() {
@@ -53,6 +56,27 @@ class ProfileFragment : Fragment() {
             startActivity(Intent(requireContext(), MainActivity::class.java))
             requireActivity().finish()
         }
+
+        // 浅色/深色模式
+        val modeSwitch = view.findViewById<Switch>(R.id.switchDarkMode)
+        val isNight = (resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+        modeSwitch.isChecked = isNight
+        updateModeText(view, isNight)
+
+        modeSwitch.setOnCheckedChangeListener { _, checked ->
+            if (checked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
+    }
+
+    private fun updateModeText(root: View, isNight: Boolean) {
+        root.findViewById<TextView>(R.id.textMode).text =
+            if (isNight) "当前模式：深色模式" else "当前模式：浅色模式"
     }
 
     // 从编辑页回来后刷新

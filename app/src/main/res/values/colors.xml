@@ -1,14 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- 新增：白天颜色 -->
-    <color name="page_bg">#F5F5F5</color>
-    <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#222222</color>
-    <color name="text_secondary">#666666</color>
-    <color name="text_hint">#999999</color>
-    <color name="divider">#E0E0E0</color>
-    <color name="accent_blue">#1976D2</color>
+    <!-- 页面 / 卡片 -->
+    <color name="page_bg">#F4EDE0</color>
+    <color name="card_bg">#FFFBF2</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#3A2E22</color>
+    <color name="text_secondary">#5C4B3A</color>
+    <color name="text_hint">#7D6C58</color>
+
+    <!-- 分割线 -->
+    <color name="divider">#D9CBB8</color>
+
+    <!-- 顶栏 -->
+    <color name="top_bar_bg">#7D6C58</color>
+    <color name="top_bar_text">#FFF8EE</color>
+
+    <!-- 底部导航 -->
+    <color name="nav_bg">#7D6C58</color>
+    <color name="nav_selected">#FFF8EE</color>
+    <color name="nav_unselected">#7D6C58</color>
+
+    <!-- 按钮 -->
+    <color name="button_bg">#7D6C58</color>
+    <color name="button_text">#FFF8EE</color>
+
+    <!-- 标签 -->
+    <color name="tag_text">#8E7C65</color>
+    <color name="tag_bg">#F4EAD0</color>
+
+    <!-- 朝代 / 作者 -->
+    <color name="author_text">#AD7950</color>
+
+    <!-- 图表等旧代码还在用这个名 -->
+    <color name="accent_blue">#7D6C58</color>
+
 </resources>

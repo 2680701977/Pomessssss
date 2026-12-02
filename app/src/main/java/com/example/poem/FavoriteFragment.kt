@@ -3,16 +3,21 @@ package com.example.poem
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class FavoriteFragment : Fragment() {
-    //加载布局
+
+    private var allFavorites: List<Poem> = emptyList()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -20,46 +25,88 @@ class FavoriteFragment : Fragment() {
     ): View? {
         return inflater.inflate(R.layout.fragment_favorite, container, false)
     }
-    //每次回到收藏界面都重新读一遍收藏
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val input = view.findViewById<EditText>(R.id.searchFavorite)
+
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun afterTextChanged(s: Editable?) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                filterFavorites(s.toString().trim())
+            }
+        })
+    }
+
     override fun onResume() {
         super.onResume()
         showFavorites()
     }
-    //读取收藏并显示
+
     private fun showFavorites() {
 
-        // 拿到当前页面的根布局；没创建好就直接返回
         val root = view ?: return
-
-        // 当前登录用户
         val userName = UserManager(requireContext()).getCurrentUser()
 
-        // 和详情页用同一个存储文件
         val storage = requireContext()
             .getSharedPreferences("UserData", Context.MODE_PRIVATE)
 
-        val favorites = PoemRepository.getPoems(requireContext()).filter { poem ->
+        allFavorites = PoemRepository.getPoems(requireContext()).filter { poem ->
             storage.getBoolean("favorite_${userName}_${poem.id}", false)
         }
 
-        // 找到列表和空状态文字
+        val keyword = root.findViewById<EditText>(R.id.searchFavorite)
+            .text.toString().trim()
+
+        if (keyword.isEmpty()) {
+            showList(allFavorites)
+        } else {
+            filterFavorites(keyword)
+        }
+    }
+
+    private fun filterFavorites(keyword: String) {
+
+        if (keyword.isEmpty()) {
+            showList(allFavorites)
+            return
+        }
+
+        val result = allFavorites.filter { poem ->
+            poem.title.contains(keyword) ||
+                    poem.author.contains(keyword) ||
+                    poem.content.contains(keyword)
+        }
+
+        showList(result)
+    }
+
+    private fun showList(items: List<Poem>) {
+
+        val root = view ?: return
+
         val list = root.findViewById<RecyclerView>(R.id.favoriteList)
         val emptyText = root.findViewById<TextView>(R.id.textEmpty)
 
-        // 没有收藏：隐藏列表，显示提示
-        if (favorites.isEmpty()) {
+        if (items.isEmpty()) {
             list.visibility = View.GONE
             emptyText.visibility = View.VISIBLE
+
+            if (allFavorites.isEmpty()) {
+                emptyText.text = "你还没有收藏过诗句哦！"
+            } else {
+                emptyText.text = "没有找到相关诗词"
+            }
         } else {
-            // 有收藏：显示列表，隐藏提示
             list.visibility = View.VISIBLE
             emptyText.visibility = View.GONE
         }
 
-        // 设置列表的排列方式和适配器
         list.layoutManager = LinearLayoutManager(requireContext())
-        list.adapter = PoemAdapter(favorites) { poem ->
-            // 点击卡片 → 打开详情页
+        list.adapter = PoemAdapter(items) { poem ->
             val intent = Intent(requireContext(), PoemDetailActivity::class.java)
             intent.putExtra("poem_id", poem.id)
             startActivity(intent)

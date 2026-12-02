@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 页面 / 卡片 -->
+    <color name="page_bg">#1C192B</color>
+    <color name="card_bg">#272238</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#F9F5FF</color>
+    <color name="text_secondary">#EFE8FD</color>
+    <color name="text_hint">#E5DDFF</color>
+
+    <!-- 分割线 -->
+    <color name="divider">#C7C0DC</color>
+
+    <!-- 顶栏 -->
+    <color name="top_bar_bg">#55497C</color>
+    <color name="top_bar_text">#EDE9F8</color>
+
+    <!-- 底部导航 -->
+    <color name="nav_bg">#242035</color>
+    <color name="nav_selected">#D6C9E8</color>
+    <color name="nav_unselected">#8F86A8</color>
+
+    <!-- 按钮 -->
+    <color name="button_bg">#60558A</color>
+    <color name="button_text">#CABEE6</color>
+
+    <!-- 标签 -->
+    <color name="tag_text">#DDD6F2</color>
+    <color name="tag_bg">#877BB6</color>
+
+    <!-- 朝代 / 作者 -->
+    <color name="author_text">#5A3599</color>
+
+    <!-- 图表等旧代码还在用这个名 -->
+    <color name="accent_blue">#9B93B5</color>
+
+</resources>
