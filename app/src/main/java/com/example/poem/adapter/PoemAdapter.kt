@@ -1,10 +1,12 @@
-package com.example.poem
+package com.example.poem.adapter
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.poem.R
+import com.example.poem.model.Poem
 
 class PoemAdapter(
     private val poems: List<Poem>,

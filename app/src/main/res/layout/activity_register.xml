@@ -1,12 +1,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_login"
-    tools:context=".RegisterActivity">
+    android:background="@drawable/bg_login">
 
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -14,7 +12,6 @@
         android:layout_width="105dp"
         android:layout_height="105dp"
         android:layout_marginTop="40dp"
-        android:contentDescription="应用图标"
         android:scaleType="centerCrop"
         android:src="@drawable/picture"
         app:shapeAppearanceOverlay="@style/CircleImage"

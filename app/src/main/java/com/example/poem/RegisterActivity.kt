@@ -6,8 +6,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.poem.data.UserManager
 
 class RegisterActivity : AppCompatActivity(){
 
@@ -16,11 +15,6 @@ class RegisterActivity : AppCompatActivity(){
         enableEdgeToEdge()
         setContentView(R.layout.activity_register)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
         //创建用户管理器
         val userManager = UserManager(this)
         //找控件

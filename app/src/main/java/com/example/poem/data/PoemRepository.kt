@@ -1,6 +1,7 @@
-package com.example.poem
+package com.example.poem.data
 
 import android.content.Context
+import com.example.poem.model.Poem
 import org.json.JSONArray
 
 object PoemRepository {

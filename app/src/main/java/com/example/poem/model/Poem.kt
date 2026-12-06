@@ -1,4 +1,4 @@
-package com.example.poem
+package com.example.poem.model
 
 data class Poem(
     val id: String,              // ID：收藏、感想、以后的历史要用

@@ -6,6 +6,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.poem.data.UserManager
+import com.example.poem.ui.BarChartView
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale

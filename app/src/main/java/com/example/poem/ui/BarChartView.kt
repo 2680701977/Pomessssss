@@ -1,4 +1,4 @@
-package com.example.poem
+package com.example.poem.ui
 
 import android.content.Context
 import android.graphics.Canvas
@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
+import com.example.poem.R
 
 class BarChartView @JvmOverloads constructor(
     context: Context,

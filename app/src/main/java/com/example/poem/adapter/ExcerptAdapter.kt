@@ -1,10 +1,12 @@
-package com.example.poem
+package com.example.poem.adapter
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.poem.R
+import com.example.poem.model.Poem
 
 // 一条摘录：哪首诗 + 摘抄内容 + 日期
 data class ExcerptItem(

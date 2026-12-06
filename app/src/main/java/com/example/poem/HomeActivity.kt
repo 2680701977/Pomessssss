@@ -3,6 +3,11 @@ package com.example.poem
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.example.poem.data.PoemRepository
+import com.example.poem.ui.CategoryFragment
+import com.example.poem.ui.DiscoverFragment
+import com.example.poem.ui.FavoriteFragment
+import com.example.poem.ui.ProfileFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeActivity : AppCompatActivity() {

@@ -115,7 +115,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <com.example.poem.BarChartView
+            <com.example.poem.ui.BarChartView
                 android:id="@+id/chartDuration"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
@@ -131,7 +131,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <com.example.poem.BarChartView
+            <com.example.poem.ui.BarChartView
                 android:id="@+id/chartCount"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"

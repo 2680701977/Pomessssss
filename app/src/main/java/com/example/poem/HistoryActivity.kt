@@ -9,6 +9,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.poem.adapter.HistoryAdapter
+import com.example.poem.adapter.HistoryItem
+import com.example.poem.data.PoemRepository
+import com.example.poem.data.UserManager
 
 class HistoryActivity : AppCompatActivity() {
 
