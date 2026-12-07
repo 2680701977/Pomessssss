@@ -65,6 +65,8 @@ class PoemDetailActivity : AppCompatActivity() {
             if (savedInstanceState == null) {
                 val today = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(Date())
                 userManager.addReadCount(userName, today)
+                //记录浏览偏好
+                userManager.addTagViews(userName, collectPreferenceTags(poem))
             }
         }
 
@@ -107,6 +109,41 @@ class PoemDetailActivity : AppCompatActivity() {
        loadMyNote(poem)
     }
 
+    // 收集一首诗的全部标签，去掉空和重复
+    private fun collectTags(poem: Poem): ArrayList<String> {
+        val tags = ArrayList<String>()
+
+        addTag(tags, poem.genre)
+        addTag(tags, poem.format)
+
+        for (theme in poem.themes) {
+            addTag(tags, theme)
+        }
+
+        for (level in poem.levels) {
+            addTag(tags, level)
+        }
+
+        for (collection in poem.collections) {
+            addTag(tags, collection)
+        }
+
+        return tags
+    }
+
+    // 偏好只统计：朝代 + 题材
+    private fun collectPreferenceTags(poem: Poem): ArrayList<String> {
+        val tags = ArrayList<String>()
+
+        addTag(tags, poem.dynasty)
+
+        for (theme in poem.themes) {
+            addTag(tags, theme)
+        }
+
+        return tags
+    }
+
     // 把这首诗的所有标签都加到横向容器里
     private fun showTags(poem: Poem) {
 
@@ -114,7 +151,7 @@ class PoemDetailActivity : AppCompatActivity() {
         container.removeAllViews()
 
         // 先收集所有标签，去掉重复
-        val tags = ArrayList<String>()
+        val tags = collectTags(poem)
 
         addTag(tags, poem.genre)
         addTag(tags, poem.format)

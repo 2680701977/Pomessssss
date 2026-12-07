@@ -20,6 +20,10 @@ import com.example.poem.MainActivity
 import com.example.poem.R
 import com.example.poem.data.PoemRepository
 import com.example.poem.data.UserManager
+import android.text.TextUtils
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.Space
 
 class ProfileFragment : Fragment() {
 
@@ -100,22 +104,113 @@ class ProfileFragment : Fragment() {
 
         root.findViewById<TextView>(R.id.textAccount).text = "当前账户：$username"
 
-        val nickname = userManager.getNickname(username).ifEmpty { "保密" }
+        val nickname = userManager.getNickname(username)
+            .ifEmpty { username }
+            .take(10)
         val gender = userManager.getGender(username).ifEmpty { "保密" }
+        val hometown = userManager.getHometown(username).ifEmpty { "保密" }
         val birthday = userManager.getBirthday(username).ifEmpty { "保密" }
         val school = userManager.getSchool(username).ifEmpty { "保密" }
         val grade = userManager.getGrade(username).ifEmpty { "保密" }
         val signature = userManager.getSignature(username).ifEmpty { "保密" }
 
-        root.findViewById<TextView>(R.id.textNickname).text = "昵称：$nickname"
-        root.findViewById<TextView>(R.id.textGender).text = "性别：$gender"
-        root.findViewById<TextView>(R.id.textBirthday).text = "生日：$birthday"
-        root.findViewById<TextView>(R.id.textSchool).text = "学校：$school"
-        root.findViewById<TextView>(R.id.textGrade).text = "年级：$grade"
-        root.findViewById<TextView>(R.id.textSignature).text = "签名：$signature"
+        root.findViewById<TextView>(R.id.textCardNickname).text = nickname
+
+        root.findViewById<TextView>(R.id.textNickname).text = nickname
+        root.findViewById<TextView>(R.id.textGender).text = gender
+        root.findViewById<TextView>(R.id.textHometown).text = hometown
+        root.findViewById<TextView>(R.id.textBirthday).text = birthday
+        root.findViewById<TextView>(R.id.textSchool).text = school
+        root.findViewById<TextView>(R.id.textGrade).text = grade
+        root.findViewById<TextView>(R.id.textSignature).text = signature
+        showPreference(root, username)
 
         root.findViewById<TextView>(R.id.textReadCount).text = "已读诗句：${countRead()} 首"
         root.findViewById<TextView>(R.id.textFavoriteCount).text = "收藏诗句：${countFavorite()} 首"
+    }
+
+    // 显示偏好标签：五个一行，最多两行
+    private fun showPreference(root: View, username: String) {
+
+        val message = root.findViewById<TextView>(R.id.textPreference)
+        val container = root.findViewById<LinearLayout>(R.id.preferenceContainer)
+
+        // 每次先清空旧标签
+        container.removeAllViews()
+
+        // 用户选择隐藏
+        if (!userManager.isPreferenceVisible(username)) {
+            message.text = "这个人很神秘"
+            message.visibility = View.VISIBLE
+            container.visibility = View.GONE
+            return
+        }
+
+        val tags = userManager.getTopTags(username, 8)
+
+        // 还没有偏好
+        if (tags.isEmpty()) {
+            message.text = "暂无偏好"
+            message.visibility = View.VISIBLE
+            container.visibility = View.GONE
+            return
+        }
+
+        // 有偏好：隐藏提示，显示标签
+        message.visibility = View.GONE
+        container.visibility = View.VISIBLE
+
+        // 每 4 个标签一行，最多两行
+        for (rowTags in tags.chunked(4)) {
+
+            val row = LinearLayout(requireContext())
+            row.orientation = LinearLayout.HORIZONTAL
+            row.weightSum = 4f
+
+            val rowParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+
+            // 第二行和上面留一点距离
+            if (container.childCount > 0) {
+                rowParams.topMargin = dp(6)
+            }
+            row.layoutParams = rowParams
+
+            for (tag in rowTags) {
+
+                val tagView = TextView(requireContext(), null, 0, R.style.TagText)
+                tagView.text = tag
+                tagView.gravity = Gravity.CENTER
+                tagView.maxLines = 1
+                tagView.ellipsize = TextUtils.TruncateAt.END
+
+                val params = LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    1f
+                )
+                params.marginEnd = dp(4)
+                tagView.layoutParams = params
+
+                row.addView(tagView)
+            }
+
+            // 不够 4 个时补空位，保证每行都是 4 列
+            repeat(4 - rowTags.size) {
+                val space = Space(requireContext())
+                space.layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
+                row.addView(space)
+            }
+
+            container.addView(row)
+        }
+    }
+
+    // dp 转像素
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 
     // 收藏数量

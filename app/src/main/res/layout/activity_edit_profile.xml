@@ -52,6 +52,7 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:singleLine="true"
+            android:maxLength="10"
             android:textColor="@color/button_bg"
             android:textSize="15sp" />
 
@@ -89,6 +90,26 @@
                 android:text="保密"
                 android:textColor="@color/text_primary" />
         </RadioGroup>
+
+        <!-- 故乡 -->
+        <TextView
+            style="@style/ProfileLabel"
+            android:text="故乡" />
+
+        <EditText
+            android:id="@+id/inputHometown"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/edit_bg"
+            android:hint="未填写显示保密"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="@color/button_bg"
+            android:textColorHint="@color/button_bg"
+            android:textSize="15sp" />
+
+        <!-- 生日 -->
 
         <!-- 生日 -->
         <TextView
@@ -144,6 +165,30 @@
             android:textColor="@color/button_bg"
             android:textColorHint="@color/button_bg"
             android:textSize="15sp" />
+
+        <!-- 偏好展示 -->
+        <TextView
+            style="@style/ProfileLabel"
+            android:text="偏好展示" />
+
+        <Switch
+            android:id="@+id/switchShowPreference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="展示我常看的标签"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="关闭后，将不对外显示常看标签"
+            android:textColor="@color/text_hint"
+            android:textSize="12sp" />
+
+        <!-- 个人签名 -->
 
         <!-- 个人签名 -->
         <TextView

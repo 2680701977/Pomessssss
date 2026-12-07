@@ -85,6 +85,43 @@ class UserManager(context: Context) {
         storage.edit().putString("birthday_$username", value).apply()
     }
 
+    // 故乡
+    fun getHometown(username: String): String =
+        storage.getString("hometown_$username", "保密") ?: "保密"
+
+    fun saveHometown(username: String, value: String) {
+        storage.edit().putString("hometown_$username", value).apply()
+    }
+
+    // 偏好标签是否展示
+    fun isPreferenceVisible(username: String): Boolean =
+        storage.getBoolean("show_preference_$username", true)
+
+    fun savePreferenceVisible(username: String, visible: Boolean) {
+        storage.edit().putBoolean("show_preference_$username", visible).apply()
+    }
+
+    // 给这首诗的每个标签加一次浏览
+    fun addTagViews(username: String, tags: List<String>) {
+        for (tag in tags.distinct()) {
+            if (tag.isBlank()) continue
+            val key = "pref_tag_count_${username}_$tag"
+            val old = storage.getInt(key, 0)
+            storage.edit().putInt(key, old + 1).apply()
+        }
+    }
+
+    // 取浏览次数最多的标签
+    fun getTopTags(username: String, limit: Int): List<String> {
+        val prefix = "pref_tag_count_${username}_"
+        return storage.all
+            .filterKeys { it.startsWith(prefix) }
+            .map { (key, value) -> key.removePrefix(prefix) to (value as? Int ?: 0) }
+            .sortedByDescending { it.second }
+            .take(limit)
+            .map { it.first }
+    }
+
     fun getSchool(username: String): String =
         storage.getString("school_$username", "保密") ?: "保密"
 

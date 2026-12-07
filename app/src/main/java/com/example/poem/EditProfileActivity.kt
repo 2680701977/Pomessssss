@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioButton
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +20,6 @@ class EditProfileActivity : AppCompatActivity() {
     private lateinit var username: String
     private lateinit var inputBirthday: TextView
 
-    // 当前生日值，默认"保密"
     private var birthday = "保密"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +57,10 @@ class EditProfileActivity : AppCompatActivity() {
             else -> findViewById<RadioButton>(R.id.radioSecret).isChecked = true
         }
 
+        val hometown = userManager.getHometown(username)
+        findViewById<EditText>(R.id.inputHometown)
+            .setText(if (hometown == "保密") "" else hometown)
+
         birthday = userManager.getBirthday(username).ifEmpty { "保密" }
         inputBirthday.text = birthday
 
@@ -68,6 +72,9 @@ class EditProfileActivity : AppCompatActivity() {
         findViewById<EditText>(R.id.inputGrade)
             .setText(if (grade == "保密") "" else grade)
 
+        findViewById<Switch>(R.id.switchShowPreference).isChecked =
+            userManager.isPreferenceVisible(username)
+
         findViewById<EditText>(R.id.inputSignature)
             .setText(userManager.getSignature(username))
     }
@@ -75,12 +82,10 @@ class EditProfileActivity : AppCompatActivity() {
     private fun showDatePicker() {
         val calendar = Calendar.getInstance()
 
-        // 如果已经选过生日，用已选日期初始化
         try {
             val date = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).parse(birthday)
             if (date != null) calendar.time = date
         } catch (e: Exception) {
-            // 解析失败就用今天
         }
 
         DatePickerDialog(
@@ -111,6 +116,9 @@ class EditProfileActivity : AppCompatActivity() {
             else -> "保密"
         }
 
+        val hometown = findViewById<EditText>(R.id.inputHometown)
+            .text.toString().trim().ifEmpty { "保密" }
+
         val school = findViewById<EditText>(R.id.inputSchool)
             .text.toString().trim().ifEmpty { "保密" }
 
@@ -122,10 +130,15 @@ class EditProfileActivity : AppCompatActivity() {
 
         userManager.saveNickname(username, nickname)
         userManager.saveGender(username, gender)
+        userManager.saveHometown(username, hometown)
         userManager.saveBirthday(username, birthday.ifEmpty { "保密" })
         userManager.saveSchool(username, school)
         userManager.saveGrade(username, grade)
         userManager.saveSignature(username, signature)
+        userManager.savePreferenceVisible(
+            username,
+            findViewById<Switch>(R.id.switchShowPreference).isChecked
+        )
 
         Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show()
         finish()
