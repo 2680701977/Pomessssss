@@ -16,7 +16,6 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        // 同步加载诗词（第一次会停顿 1~3 秒）
         PoemRepository.getPoems(applicationContext)
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)

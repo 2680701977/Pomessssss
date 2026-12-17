@@ -16,30 +16,30 @@ class MainActivity: AppCompatActivity(){
         super.onCreate(savedInstanceState)
 
         val userManager = UserManager(this)
-        //登陆过直接进入主页
+
         if(userManager.getCurrentUser()!=""){
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
             finish()
             return
         }
-        //加载登陆界面
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        //找控件
+
         val usernameInput = findViewById<EditText>(R.id.Edit_username)
         val passwordInput = findViewById<EditText>(R.id.Edit_password)
         val rememberCheckBox = findViewById<CheckBox>(R.id.checkboxRememberPassword)
         val loginButton = findViewById<Button>(R.id.Button_login)
         val registerButton = findViewById<Button>(R.id.Button_enroll)
 
-        //勾选"记住密码"
+
         if(userManager.isRemember()){
             usernameInput.setText(userManager.getRememberName())
             passwordInput.setText(userManager.getRememberPassword())
             rememberCheckBox.isChecked = true
         }
-        //点击登录
+
         loginButton.setOnClickListener {
             val username = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()

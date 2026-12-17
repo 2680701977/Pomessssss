@@ -87,7 +87,7 @@
         app:behavior_hideable="false"
         app:behavior_peekHeight="64dp"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
-        <!-- 拖动条 -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="64dp"
@@ -114,7 +114,7 @@
             android:layout_weight="1"
             android:fillViewport="true">
 
-            <!-- 四组 Chip 会由代码加进这个容器 -->
+
             <LinearLayout
                 android:id="@+id/filterContainer"
                 android:layout_width="match_parent"

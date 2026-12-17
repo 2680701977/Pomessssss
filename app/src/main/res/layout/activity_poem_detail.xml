@@ -195,9 +195,9 @@
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
-        <!-- ===== 卡片结束 ===== -->
 
-            <!-- ===== 个人感想 ===== -->
+
+
             <TextView
                 android:id="@+id/textMyNoteTitle"
                 android:layout_width="match_parent"

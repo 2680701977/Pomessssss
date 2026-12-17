@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.poem.R
 import com.example.poem.model.Poem
 
-// 一条历史记录：哪首诗 + 什么时候读的
+
 data class HistoryItem(val poem: Poem, val time: String)
 
 class HistoryAdapter(

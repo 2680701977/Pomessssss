@@ -67,12 +67,12 @@ class BarChartView @JvmOverloads constructor(
         }
 
         if (unit == "小时") {
-            // 至少 0.1 小时，避免刻度全是 0
+
             if (max < 0.1f) {
                 max = 0.1f
             }
         } else {
-            // 篇数取 4 的倍数，纵轴是整数
+
             max = ((max / 4f).toInt() + 1) * 4f
         }
 

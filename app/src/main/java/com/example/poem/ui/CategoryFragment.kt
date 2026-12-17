@@ -17,30 +17,30 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.poem.PoemDetailActivity
 import com.example.poem.R
 import com.example.poem.adapter.PoemAdapter
+import com.example.poem.data.AchievementManager
 import com.example.poem.data.PoemRepository
+import com.example.poem.data.UserManager
 import com.example.poem.model.Poem
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 
 class CategoryFragment : Fragment() {
 
-    // 全部诗词
     private lateinit var allPoems: List<Poem>
 
-    // 界面控件
     private lateinit var searchInput: EditText
     private lateinit var resultList: RecyclerView
     private lateinit var resultCountText: TextView
     private lateinit var emptyText: TextView
     private lateinit var filterContainer: LinearLayout
 
-    // 4 组已选中的标签
+    //已选中标签
     private val selectedGenres = mutableSetOf<String>()
     private val selectedDynasties = mutableSetOf<String>()
     private val selectedThemes = mutableSetOf<String>()
     private val selectedCollections = mutableSetOf<String>()
 
-    // 每一组的 Chip，用于刷新勾选状态
+
     private class SectionState(
         val selected: MutableSet<String>,
         val allChip: Chip,
@@ -49,7 +49,6 @@ class CategoryFragment : Fragment() {
 
     private val sections = mutableListOf<SectionState>()
 
-    // ===== 数据规则 =====
 
     private val genreOrder = listOf("诗", "词", "曲", "文", "赋")
 
@@ -73,9 +72,7 @@ class CategoryFragment : Fragment() {
         "小学生必背古诗80首", "小学生必背古诗70首"
     )
 
-    // ============================================================
-    // 创建界面
-    // ============================================================
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -88,7 +85,6 @@ class CategoryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         allPoems = PoemRepository.getPoems(requireContext())
-
         searchInput = view.findViewById(R.id.searchInput)
         resultList = view.findViewById(R.id.resultList)
         resultCountText = view.findViewById(R.id.textResultCount)
@@ -102,9 +98,7 @@ class CategoryFragment : Fragment() {
         applyFilters()
     }
 
-    // ============================================================
-    // 生成 4 组筛选 Chip
-    // ============================================================
+
     private fun buildFilters() {
 
         val genreCounts = allPoems.groupingBy { it.genre }.eachCount()
@@ -122,7 +116,7 @@ class CategoryFragment : Fragment() {
             }
         }
 
-        // "其他"的数量
+
         val otherDynastyCount = allPoems.count { it.dynasty in otherDynasties }
 
         val otherThemeCount = allPoems.count { poem ->
@@ -134,21 +128,18 @@ class CategoryFragment : Fragment() {
                     poem.collections.any { it !in mainCollections }
         }
 
-        // 1. 文体
+
         val genreEntries = genreOrder.map { it to (genreCounts[it] ?: 0) }
         addSection("文体", "#1976D2", genreEntries, selectedGenres)
 
-        // 2. 朝代
         val dynastyEntries = dynastyOrder.map { it to (dynastyCounts[it] ?: 0) } +
                 ("其他" to otherDynastyCount)
         addSection("朝代", "#2E7D32", dynastyEntries, selectedDynasties)
 
-        // 3. 题材
         val themeEntries = top20Themes.map { it to (themeCounts[it] ?: 0) } +
                 ("其他" to otherThemeCount)
         addSection("题材", "#EF6C00", themeEntries, selectedThemes)
 
-        // 4. 选集
         val collectionEntries = mainCollections.map { it to (collectionCounts[it] ?: 0) } +
                 ("其他" to otherCollectionCount)
         addSection("选集", "#7B1FA2", collectionEntries, selectedCollections)
@@ -168,7 +159,6 @@ class CategoryFragment : Fragment() {
 
         val chipGroup = section.findViewById<ChipGroup>(R.id.chipGroup)
 
-        // "全部" Chip
         val allChip = createChip(chipGroup, "全部 (${allPoems.size})")
         allChip.isChecked = selected.isEmpty()
 
@@ -182,7 +172,7 @@ class CategoryFragment : Fragment() {
         }
         chipGroup.addView(allChip)
 
-        // 每个标签一个 Chip
+
         for ((name, count) in entries) {
             val chip = createChip(chipGroup, "$name ($count)")
             chip.isChecked = selected.contains(name)
@@ -193,6 +183,16 @@ class CategoryFragment : Fragment() {
                 } else {
                     selected.add(name)
                 }
+
+                //“囊中羞涩”
+                if (title == "选集" && name == "其他") {
+                    val username = UserManager(requireContext()).getCurrentUser()
+                    AchievementManager.checkOtherCollectionAchievement(
+                        requireActivity(),
+                        username
+                    )
+                }
+
                 refreshSection(state)
                 applyFilters()
             }
@@ -219,9 +219,7 @@ class CategoryFragment : Fragment() {
         }
     }
 
-    // ============================================================
-    // 搜索框
-    // ============================================================
+    //搜索框
     private fun setupSearch() {
         searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -232,9 +230,6 @@ class CategoryFragment : Fragment() {
         })
     }
 
-    // ============================================================
-    // 过滤 + 刷新列表
-    // ============================================================
     private fun applyFilters() {
 
         val keyword = searchInput.text.toString().trim()

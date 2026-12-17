@@ -33,7 +33,6 @@
     <!-- 朝代 / 作者 -->
     <color name="author_text">#5A3599</color>
 
-    <!-- 图表等旧代码还在用这个名 -->
     <color name="accent_blue">#9B93B5</color>
 
 </resources>

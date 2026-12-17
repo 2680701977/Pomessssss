@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HelloWorld-Kotlin"
+rootProject.name = "读首古诗"
 include(":app")

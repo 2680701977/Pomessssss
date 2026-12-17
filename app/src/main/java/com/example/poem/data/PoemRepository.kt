@@ -6,18 +6,16 @@ import org.json.JSONArray
 
 object PoemRepository {
 
-    // 第一次读完就缓存在这里
+
     private var poems: List<Poem>? = null
 
     fun getPoems(context: Context): List<Poem> {
 
-        // 读过了就直接返回
         poems?.let { return it }
 
         val list = ArrayList<Poem>()
 
         try {
-            // 1. 作者简介：id -> lifetime
             val authorIntroMap = HashMap<String, String>()
             val authorText = context.assets
                 .open("authors_compact.json")
@@ -30,7 +28,7 @@ object PoemRepository {
                 authorIntroMap[a.optString("id")] = a.optString("lifetime")
             }
 
-            // 2. 诗词
+
             val poemText = context.assets
                 .open("poems_compact.json")
                 .bufferedReader()
@@ -68,7 +66,7 @@ object PoemRepository {
         return list
     }
 
-    // 把 JSON 数组拼成多行字符串
+
     private fun joinLines(array: JSONArray?): String {
         if (array == null) return ""
 
@@ -80,7 +78,7 @@ object PoemRepository {
         return builder.toString()
     }
 
-    // 把 JSON 数组转成字符串列表
+
     private fun toStringList(array: JSONArray?): List<String> {
         if (array == null) return emptyList()
 

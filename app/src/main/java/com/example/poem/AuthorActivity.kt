@@ -24,15 +24,14 @@ class AuthorActivity : AppCompatActivity(){
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
-        // 接收作者名
+
         val authorName = intent.getStringExtra("author_name") ?: ""
-        // 从全部诗词里筛出同作者的作品
+
         val allPoems = PoemRepository.getPoems(this)
         val works = allPoems.filter { it.author == authorName }
-        // 作者简介：取该作者任意一首诗的 authorIntro
         val bio = works.firstOrNull()?.authorIntro ?: ""
 
-        // 填界面
+
         findViewById<TextView>(R.id.textAuthorName).text = authorName
         findViewById<TextView>(R.id.textAuthorDynasty).text =
             works.firstOrNull()?.dynasty ?: ""
@@ -43,7 +42,7 @@ class AuthorActivity : AppCompatActivity(){
         findViewById<TextView>(R.id.textWorksTitle).text =
             "作品（${works.size}）"
 
-        // 作品列表
+
         val list = findViewById<RecyclerView>(R.id.authorPoemList)
         list.layoutManager = LinearLayoutManager(this)
         list.isNestedScrollingEnabled = false
@@ -53,7 +52,7 @@ class AuthorActivity : AppCompatActivity(){
             startActivity(intent)
         }
 
-        // 返回
+
         findViewById<TextView>(R.id.buttonBack).setOnClickListener {
             finish()
         }

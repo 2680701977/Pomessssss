@@ -1,9 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.HelloWorldKotlin" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowFullscreen">true</item>
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
         <item name="colorPrimary">@color/button_bg</item>
         <item name="colorOnPrimary">@color/button_text</item>
 
@@ -30,7 +29,7 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/tag_text</item>
     </style>
-    <!-- 详情页底部按钮：平分宽度，居中，点击有水波纹 -->
+
     <style name="DetailAction">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -52,7 +51,7 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    //圆形
+
     <style name="CircleImage">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>

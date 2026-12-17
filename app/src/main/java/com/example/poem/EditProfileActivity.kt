@@ -135,10 +135,9 @@ class EditProfileActivity : AppCompatActivity() {
         userManager.saveSchool(username, school)
         userManager.saveGrade(username, grade)
         userManager.saveSignature(username, signature)
-        userManager.savePreferenceVisible(
-            username,
-            findViewById<Switch>(R.id.switchShowPreference).isChecked
-        )
+        val showPreferenceSwitch = findViewById<Switch>(R.id.switchShowPreference)
+        val showPreference = showPreferenceSwitch.isChecked
+        userManager.savePreferenceVisible(username, showPreference)
 
         Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show()
         finish()

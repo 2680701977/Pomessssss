@@ -1,7 +1,7 @@
 package com.example.poem.model
 
 data class Poem(
-    val id: String,              // ID：收藏、感想、以后的历史要用
+    val id: String,              // ID
     val title: String,           // 标题
     val author: String,          // 作者
     val dynasty: String,         // 朝代

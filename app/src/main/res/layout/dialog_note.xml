@@ -26,7 +26,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- 《标题》/ 作者 -->
+
         <TextView
             android:id="@+id/textDialogNoteTitle"
             android:layout_width="match_parent"
@@ -49,6 +49,19 @@
             android:layout_height="140dp"
             android:layout_marginTop="10dp">
 
+
+            <TextView
+                android:id="@+id/hintNote"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center"
+                android:text="请写下您的感悟"
+                android:textColor="@color/button_bg"
+                android:textSize="16sp" />
+
+
             <EditText
                 android:id="@+id/inputNote"
                 android:layout_width="match_parent"
@@ -59,15 +72,6 @@
                 android:padding="0dp"
                 android:textColor="@color/button_bg"
                 android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/hintNote"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="请写下您的感悟"
-                android:textColor="@color/button_bg"
-                android:textSize="16sp" />
         </FrameLayout>
 
         <View
@@ -76,7 +80,7 @@
             android:layout_marginTop="10dp"
             android:background="@color/tag_bg" />
 
-        <!-- 日期 -->
+
         <TextView
             android:id="@+id/textDialogNoteDate"
             android:layout_width="match_parent"
@@ -87,7 +91,7 @@
             android:textSize="17sp"
             android:textStyle="bold"/>
 
-        <!-- 居中的两个按钮 -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

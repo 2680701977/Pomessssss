@@ -81,19 +81,19 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tagDynasty"
+                            android:id="@+id/tag1"
                             style="@style/TagText" />
 
                         <TextView
-                            android:id="@+id/tagStyle"
+                            android:id="@+id/tag2"
                             style="@style/TagText" />
 
                         <TextView
-                            android:id="@+id/tagTheme"
+                            android:id="@+id/tag3"
                             style="@style/TagText" />
 
                         <TextView
-                            android:id="@+id/tagLevel"
+                            android:id="@+id/tag4"
                             style="@style/TagText" />
                     </LinearLayout>
                 </HorizontalScrollView>

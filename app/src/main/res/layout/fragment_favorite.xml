@@ -5,7 +5,7 @@
     android:background="@drawable/bg_detail"
     android:orientation="vertical">
 
-    <!-- 左上角大字标题 -->
+
     <TextView
         android:id="@+id/textFavoriteTitle"
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
         android:textColorHint="@color/text_hint"
         android:textSize="14sp" />
 
-    <!-- 列表和空状态叠在一起，用显示/隐藏切换 -->
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

@@ -18,11 +18,11 @@ class PoemAdapter(
         val authorText: TextView = itemView.findViewById(R.id.textAuthor)
         val contentText: TextView = itemView.findViewById(R.id.textContent)
 
-        // 4 个标签
-        val genreTag: TextView = itemView.findViewById(R.id.tagDynasty)   // 文体
-        val formatTag: TextView = itemView.findViewById(R.id.tagStyle)   // 体裁
-        val themeTag: TextView = itemView.findViewById(R.id.tagTheme)    // 题材
-        val levelTag: TextView = itemView.findViewById(R.id.tagLevel)    // 学段
+        // 4 个标签位置，具体放什么由 tags 的顺序决定
+        val tag1: TextView = itemView.findViewById(R.id.tag1)
+        val tag2: TextView = itemView.findViewById(R.id.tag2)
+        val tag3: TextView = itemView.findViewById(R.id.tag3)
+        val tag4: TextView = itemView.findViewById(R.id.tag4)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PoemViewHolder {
@@ -58,10 +58,10 @@ class PoemAdapter(
 
         // 只取前 4 个
         val tagViews = arrayOf(
-            holder.genreTag,
-            holder.formatTag,
-            holder.themeTag,
-            holder.levelTag
+            holder.tag1,
+            holder.tag2,
+            holder.tag3,
+            holder.tag4
         )
 
         for (i in 0..3) {

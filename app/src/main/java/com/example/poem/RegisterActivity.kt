@@ -15,15 +15,15 @@ class RegisterActivity : AppCompatActivity(){
         enableEdgeToEdge()
         setContentView(R.layout.activity_register)
 
-        //创建用户管理器
+
         val userManager = UserManager(this)
-        //找控件
+
         val usernameInput = findViewById<EditText>(R.id.Edit_res_username)
         val passwordInput = findViewById<EditText>(R.id.Edit_res_password)
         val confirmButton = findViewById<Button>(R.id.Button_yes)
-        //点击确定
+
         confirmButton.setOnClickListener {
-            //读取输入的用户名和密码
+
             val username = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
             if (username.length < 3) {
@@ -37,7 +37,7 @@ class RegisterActivity : AppCompatActivity(){
                 finish()
             }
         }
-        // 返回登录界面
+
         val backButton = findViewById<Button>(R.id.Button_back)
         backButton.setOnClickListener {
             finish()

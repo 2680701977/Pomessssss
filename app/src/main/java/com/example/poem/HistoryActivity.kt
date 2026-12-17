@@ -41,7 +41,7 @@ class HistoryActivity : AppCompatActivity() {
         }
     }
 
-    // 每次回到这个页面都会执行
+
     override fun onResume() {
         super.onResume()
         loadHistory()

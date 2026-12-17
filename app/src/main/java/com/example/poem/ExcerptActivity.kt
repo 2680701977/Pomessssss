@@ -39,7 +39,7 @@ class ExcerptActivity : AppCompatActivity() {
         val storage = getSharedPreferences("UserData", MODE_PRIVATE)
         val poems = PoemRepository.getPoems(this)
 
-        // 找出所有写过摘录的诗
+
         allItems = poems.mapNotNull { poem ->
 
             val note = storage.getString("note_${username}_${poem.id}", "") ?: ""
@@ -50,7 +50,6 @@ class ExcerptActivity : AppCompatActivity() {
                 ExcerptItem(poem, note, date)
             }
         }.sortedWith(
-            // 有日期的排前面，日期新的在上面；没有日期的排最后
             compareByDescending<ExcerptItem> { it.date.isNotEmpty() }
                 .thenByDescending { it.date }
         )
@@ -62,7 +61,7 @@ class ExcerptActivity : AppCompatActivity() {
 
         show(allItems)
 
-        // 搜索
+
         findViewById<EditText>(R.id.searchInput).addTextChangedListener(
             object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

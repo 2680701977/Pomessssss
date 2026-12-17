@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.poem.R
 import com.example.poem.model.Poem
 
-// 一条摘录：哪首诗 + 摘抄内容 + 日期
+
 data class ExcerptItem(
     val poem: Poem,
     val content: String,

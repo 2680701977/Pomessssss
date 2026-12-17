@@ -4,10 +4,11 @@ import android.content.Context
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.Calendar
 
 class UserManager(context: Context) {
     private val storage = context.getSharedPreferences("UserData", Context.MODE_PRIVATE)
-    //注册用户
+
     fun addUser(username: String,password: String): Boolean{
         val passwordKey = "user_$username"
         if (storage.contains(passwordKey)){
@@ -16,26 +17,26 @@ class UserManager(context: Context) {
         storage.edit().putString(passwordKey,password).apply()
         return true
     }
-    //检查账号密码是否匹配
+
     fun checkPassword(username: String,password: String): Boolean{
         val passwordKey = "user_$username"
         val savedPassword = storage.getString(passwordKey,"")?: ""
         return password == savedPassword
     }
-    //记录当前登陆人
+
     fun saveCurrentUser(username: String){
         storage.edit().putString("current_user",username).apply()
     }
-    //读取当前登陆人
+
     fun getCurrentUser(): String{
         val username = storage.getString("current_user","")?:""
         return username
     }
-    //退出登录
+
     fun logout(){
         storage.edit().remove("current_user").apply()
     }
-    //记住密码
+
     fun saveRemember(username: String,password: String){
         storage.edit()
             .putBoolean("remember",true)
@@ -43,7 +44,7 @@ class UserManager(context: Context) {
             .putString("remember_password",password)
             .apply()
     }
-    //取消记住密码
+
     fun clearRemember(){
         storage.edit()
             .putBoolean("remember",false)
@@ -51,19 +52,24 @@ class UserManager(context: Context) {
             .remove("remember_password")
             .apply()
     }
-    //是否勾选“记住密码”
+
     fun isRemember(): Boolean{
         return storage.getBoolean("remember",false)
     }
-    //读取记住的账户
+
     fun getRememberName(): String{
         return storage.getString("remember_name","")?:""
     }
-    //读取记住的密码
+
     fun getRememberPassword(): String{
         return storage.getString("remember_password","")?:""
     }
+
+
+
+
     //个人资料
+
     fun getNickname(username: String): String =
         storage.getString("nickname_$username","")?:""
 
@@ -85,7 +91,7 @@ class UserManager(context: Context) {
         storage.edit().putString("birthday_$username", value).apply()
     }
 
-    // 故乡
+
     fun getHometown(username: String): String =
         storage.getString("hometown_$username", "保密") ?: "保密"
 
@@ -93,7 +99,7 @@ class UserManager(context: Context) {
         storage.edit().putString("hometown_$username", value).apply()
     }
 
-    // 偏好标签是否展示
+
     fun isPreferenceVisible(username: String): Boolean =
         storage.getBoolean("show_preference_$username", true)
 
@@ -148,21 +154,19 @@ class UserManager(context: Context) {
         val key = "history_$username"
         val old = storage.getString(key,"")?:""
 
-        //删掉旧纪录
+
         val lines = old.lines()
             .filter { it.isNotEmpty() && !it.startsWith("$poemId|") }
             .toMutableList()
-        //新的放前面
-        val time = SimpleDateFormat("yyyy-mm-dd hh:mm", Locale.CHINA).format(Date())
+
+        val time = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA).format(Date())
         lines.add(0,"$poemId|$time")
-        //保留100条
         storage.edit()
             .putString(key,lines.take(200).joinToString("\n"))
             .apply()
     }
 
-    //每日阅读
-    //当天篇数+1
+    //每日阅读篇数加一
     fun addReadCount(username: String,date: String){
         val key = "read_count_${username}_$date"
         val old = storage.getInt(key,0)
@@ -183,5 +187,27 @@ class UserManager(context: Context) {
 
     fun getReadSeconds(username: String, date: String): Long {
         return storage.getLong("read_seconds_${username}_$date", 0)
+    }
+
+
+    fun getPoemReadCount(poemId: String): Int {
+        return storage.getInt("poem_read_count_$poemId", 0)
+    }
+
+    // 阅读次数 +1
+    fun addPoemReadCount(poemId: String) {
+        val old = getPoemReadCount(poemId)
+        storage.edit()
+            .putInt("poem_read_count_$poemId", old + 1)
+            .apply()
+    }
+
+    //冷门标记
+    fun markRareRead(username: String, poemId: String) {
+        if (getPoemReadCount(poemId) < 5) {
+            storage.edit()
+                .putBoolean("rare_read_${username}_$poemId", true)
+                .apply()
+        }
     }
 }

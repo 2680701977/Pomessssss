@@ -29,14 +29,14 @@ class DailyReadingActivity : AppCompatActivity() {
         val userManager = UserManager(this)
         val username = userManager.getCurrentUser()
 
-        // 7 天的标题
+
         val labels = arrayOf("周一", "周二", "周三", "周四", "周五", "周六", "周日")
 
-        // 7 天的数据
+
         val durations = FloatArray(7)
         val counts = FloatArray(7)
 
-        // 找到本周一
+
         val calendar = Calendar.getInstance()
         val dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK)
 
@@ -52,7 +52,7 @@ class DailyReadingActivity : AppCompatActivity() {
         var totalSeconds = 0L
         var totalCount = 0
 
-        // 一天一天读
+
         for (i in 0..6) {
             val date = format.format(calendar.time)
 

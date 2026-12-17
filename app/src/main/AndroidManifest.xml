@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 允许 App 发现并绑定第三方 TTS 引擎 -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -61,6 +59,10 @@
 
         <activity
             android:name=".DailyReadingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AchievementActivity"
             android:exported="false" />
 
     </application>

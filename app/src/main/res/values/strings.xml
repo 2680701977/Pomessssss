@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HelloWorld-Kotlin</string>
+    <string name="app_name">读首古诗</string>
     <string name="welcome">欢迎进入\n广西普通高考信息管理平台</string>
     <string name="username">账户</string>
     <string name="password">密码</string>
@@ -15,4 +15,5 @@
     <string name="daily_picks">每日精选</string>
     <string name="classic_reads">经典必读</string>
     <string name="my_favorites">我的收藏</string>
+    <string name="achievement_completed">%1$s 已完成！</string>
 </resources>
