@@ -1,0 +1,155 @@
+[
+  {
+    "id": "ach_01",
+    "title": "初窥门径",
+    "category": "卷帙浩繁篇",
+    "unlockCondition": "累计品读 1 首诗词",
+    "lockedHint": "不知哪位先贤的诗篇，将为你推开诗词的大门？",
+    "unlockedText": "妙哉！诗友已推开诗门，初窥风雅。这第一卷墨香，便是你与古人结缘的开始。小生在此，幸会相逢。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_02",
+    "title": "手不释卷",
+    "category": "卷帙浩繁篇",
+    "unlockCondition": "累计品读 50 首诗词",
+    "lockedHint": "听说多读诗，能让人气质大变？",
+    "unlockedText": "五十卷诗书已入腹。诗友如今走在街上，怕是连微风拂面都带了些许诗意。阁下风采，令人叹服！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_03",
+    "title": "博览群书",
+    "category": "卷帙浩繁篇",
+    "unlockCondition": "累计品读 200 首诗词",
+    "lockedHint": "书卷堆起来，大概能有多高？",
+    "unlockedText": "两百首诗词尽收眼底。小生瞧你骨骼清奇，必是万中无一的读诗奇才，日后必成大器！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_04",
+    "title": "学富五车",
+    "category": "卷帙浩繁篇",
+    "unlockCondition": "累计品读 500 首诗词",
+    "lockedHint": "千年的墨水，你能喝下多少？",
+    "unlockedText": "五百首诗词信手拈来，诗友这肚子里的墨水，怕是连当朝大儒见了都要作揖问好。竟有如此神通！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_05",
+    "title": "万卷宗师",
+    "category": "卷帙浩繁篇",
+    "unlockCondition": "累计品读 1000 首诗词",
+    "lockedHint": "这诗词的天下，谁主沉浮？",
+    "unlockedText": "读万卷书，行万里路。诗友如今已是一代宗师，快哉快哉！这天下诗词，已尽在诗友掌握之中。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_21",
+    "title": "一见钟情",
+    "category": "红尘作伴篇",
+    "unlockCondition": "首次收藏诗词",
+    "lockedHint": "茫茫诗海中，总有一首能与你共鸣。",
+    "unlockedText": "弱水三千，只取一瓢饮。能让诗友将这首诗收入囊中，定是它与你有着不解之缘。好好珍藏吧！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_22",
+    "title": "藏书万卷",
+    "category": "红尘作伴篇",
+    "unlockCondition": "累计收藏 50 首诗词",
+    "lockedHint": "你的私人书库里，还缺哪一本？",
+    "unlockedText": "诗友这藏书阁，当真是富可敌国啊！小生可否讨杯茶喝，顺便借阅一二？",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_23",
+    "title": "寻章摘句",
+    "category": "红尘作伴篇",
+    "unlockCondition": "首次添加摘录/笔记",
+    "lockedHint": "读书破万卷，总该留下点什么吧？",
+    "unlockedText": "好记性不如烂笔头。诗友写下的不仅是笔记，更是与那位诗人的灵魂共鸣。小生受教了！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_24",
+    "title": "妙笔生花",
+    "category": "红尘作伴篇",
+    "unlockCondition": "累计添加 20 条摘录/笔记",
+    "lockedHint": "你的感悟，或许也是别人的解药。",
+    "unlockedText": "诗友留下的批注，句句皆是神来之笔。这要是放在古代，怕是又要多一位风流才子了。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_25",
+    "title": "千古传音",
+    "category": "红尘作伴篇",
+    "unlockCondition": "首次使用朗读功能",
+    "lockedHint": "闭上眼睛，听一听古人的声音。",
+    "unlockedText": "让诗词跃然纸上，化作绕梁之音。诗友这操作，当真是绝妙！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_26",
+    "title": "朝闻道",
+    "category": "红尘作伴篇",
+    "unlockCondition": "在早晨 5:00-8:00 阅读诗词",
+    "lockedHint": "一日之计在于晨。",
+    "unlockedText": "一日之计在于晨，诗友这晨读的习惯，颇有古人遗风，实在难得。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_27",
+    "title": "悬梁刺股",
+    "category": "肝帝王者篇",
+    "unlockCondition": "在凌晨 0:00-4:00 阅读诗词",
+    "lockedHint": "夜深人静时，总有人在与月光作伴。",
+    "unlockedText": "诗友夜间品诗，已然获得孙敬与苏秦的真传！快哉快哉，你有这份毅力你做什么都会成功的。然而夜深，也请诗友早些歇息。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_31",
+    "title": "包罗万象",
+    "category": "奇遇隐藏篇",
+    "unlockCondition": "阅读过“文”或“赋”体裁的诗文",
+    "lockedHint": "诗词曲赋，各有千秋。",
+    "unlockedText": "不止于诗词，诗友连文与赋都不放过。这等求知欲，当真是“有丝竹之乱耳”都挡不住啊！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_32",
+    "title": "曲苑杂坛",
+    "category": "奇遇隐藏篇",
+    "unlockCondition": "阅读过“曲”体裁的诗词",
+    "lockedHint": "元曲里的烟火气，你尝过吗？",
+    "unlockedText": "妙哉！诗友竟品出了元曲里的百味人生，小生这厢有礼了。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_34",
+    "title": "茅塞顿开",
+    "category": "奇遇隐藏篇",
+    "unlockCondition": "首次点击诗词详情页中的“赏析”或“译文”",
+    "lockedHint": "读书百遍，其义自见。但看看注释也不亏。",
+    "unlockedText": "醍醐灌顶，茅塞顿开！原来古人的心思还能这么猜。",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_35",
+    "title": "囊中羞涩",
+    "category": "奇遇隐藏篇",
+    "unlockCondition": "在“选集”分类中点击“其他”选项",
+    "lockedHint": "那些没有进三百首的诗，真的不好吗？",
+    "unlockedText": "囊中羞涩，却依然愿意探索主流之外的角落。诗友这眼光当真毒辣！",
+    "isUnlocked": false
+  },
+  {
+    "id": "ach_36",
+    "title": "O而K之",
+    "category": "奇遇隐藏篇",
+    "unlockCondition": "把其余 16 个成就全部解锁",
+    "lockedHint": "传说中的超级大神，会是你吗？",
+    "unlockedText": "好了，这位同学，这个APP已经没有能教你的了，你出师了，现在本人封你为世界第一会读诗之人。你且去吧，拜拜了您嘞，祝你一路顺风，生活愉快~！",
+    "isUnlocked": false
+  }
+]

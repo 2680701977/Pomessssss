@@ -49,21 +49,15 @@ class HistoryActivity : AppCompatActivity() {
 
     private fun loadHistory() {
 
-        val username = UserManager(this).getCurrentUser()
-
-        val raw = getSharedPreferences("UserData", MODE_PRIVATE)
-            .getString("history_$username", "") ?: ""
+        val userManager = UserManager(this)
+        val username = userManager.getCurrentUser()
+        val records = userManager.getHistory(username)
 
         val poemsById = PoemRepository.getPoems(this).associateBy { it.id }
 
-        val items = raw.lines().mapNotNull { line ->
-            if (line.isBlank()) return@mapNotNull null
-
-            val parts = line.split("|", limit = 2)
-            if (parts.size < 2) return@mapNotNull null
-
-            val poem = poemsById[parts[0]] ?: return@mapNotNull null
-            HistoryItem(poem, parts[1])
+        val items = records.mapNotNull { record ->
+            val poem = poemsById[record.poemId] ?: return@mapNotNull null
+            HistoryItem(poem, record.time)
         }
 
         list.adapter = HistoryAdapter(items) { poem ->

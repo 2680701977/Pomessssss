@@ -1,6 +1,7 @@
 package com.example.poem.data
 
 import android.content.Context
+import com.example.poem.model.HistoryRecord
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -8,6 +9,7 @@ import java.util.Calendar
 
 class UserManager(context: Context) {
     private val storage = context.getSharedPreferences("UserData", Context.MODE_PRIVATE)
+    private val historyDatabase = HistoryDatabase(context)
 
     fun addUser(username: String,password: String): Boolean{
         val passwordKey = "user_$username"
@@ -149,21 +151,14 @@ class UserManager(context: Context) {
         storage.edit().putString("signature_$username", value).apply()
     }
 
-    //浏览历史
-    fun addHistory(username: String,poemId: String){
-        val key = "history_$username"
-        val old = storage.getString(key,"")?:""
-
-
-        val lines = old.lines()
-            .filter { it.isNotEmpty() && !it.startsWith("$poemId|") }
-            .toMutableList()
-
+    // 浏览历史
+    fun addHistory(username: String, poemId: String) {
         val time = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA).format(Date())
-        lines.add(0,"$poemId|$time")
-        storage.edit()
-            .putString(key,lines.take(200).joinToString("\n"))
-            .apply()
+        historyDatabase.addHistory(username, poemId, time)
+    }
+
+    fun getHistory(username: String): List<HistoryRecord> {
+        return historyDatabase.getHistory(username)
     }
 
     //每日阅读篇数加一

@@ -230,14 +230,8 @@ class ProfileFragment : Fragment() {
 
 
     private fun countRead(): Int {
-        val raw = requireContext()
-            .getSharedPreferences("UserData", Context.MODE_PRIVATE)
-            .getString("history_$username", "") ?: ""
-
-        if (raw.isEmpty()) return 0
-
-        return raw.lines()
-            .map { it.substringBefore("|") }
+        return userManager.getHistory(username)
+            .map { it.poemId }
             .filter { it.isNotEmpty() }
             .toSet()
             .size
